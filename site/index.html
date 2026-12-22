@@ -84,6 +84,10 @@ details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:44px
 .dialw:after{content:"";position:absolute;inset-block:0;left:50%;width:72px;margin-left:-36px;background:var(--red)}
 .dial{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - 32px);touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000);mask-image:linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000)}.dial::-webkit-scrollbar{display:none}
 .dial span{flex:0 0 64px;scroll-snap-align:center;text-align:center;padding:26px 0 8px;font-size:22px;font-weight:700;line-height:38px;color:#b9b9b9;cursor:pointer}.dial .on{color:#fff;font-size:36px;font-weight:900}
+#all li{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start}#all .nt{display:block;color:var(--mute);font-size:14px}
+.sd{display:flex;gap:8px;align-items:flex-start;min-width:0}.sd.h{text-align:left;justify-content:space-between}.sd.a{flex-direction:row-reverse;text-align:right;justify-content:space-between}.sd img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex:none}.sd>span{min-width:0}
+.sd b{font-weight:400;line-height:1.25;display:block}.sd.win b{font-weight:900}#all small{display:block}.rc i{display:inline-block;width:9px;height:13px;background:var(--red);border:1px solid #fff;margin-inline-end:5px;vertical-align:-2px}#all .rc{color:#fff}
+.mid{text-align:center;min-width:64px}.mid b{display:flex;justify-content:center;gap:5px;font-size:20px;line-height:1.25;font-weight:900}.mid .no{font-size:16px;font-weight:400}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.hd button{flex:none;font-size:15px}
 .shop{list-style:none;padding:0;margin-top:14px}.shop li{border-top:1px solid var(--line);padding:12px 0}.shop b{display:block;font-size:19px}.shop p{color:#ddd;font-size:16px}.src{font-size:13px;color:var(--mute)}
 .fire{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}@media(min-width:860px){.fire{grid-template-columns:1fr 1fr}.gs{grid-template-columns:400px minmax(0,1fr);gap:56px;align-items:center}}
@@ -180,6 +184,7 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
   <p>עדכון אחרון: <b id="upd" style="color:#fff"></b></p>
   <ul class="lims">
     <li>התוצאות והמועדים מגיעים מאתר KOP. הטבלה מחושבת מהם מחדש ונשמרת רק אם היא זהה לטבלה של ערוץ הספורט. העדכון נעשה פעמיים בשבוע, כך שמשחק שהסתיים היום עשוי להופיע רק בעדכון הבא.</li>
+    <li>הכרטיסים האדומים מגיעים מדיווחי המשחקים של וואלה ספורט ונשמרים רק אם הם מתאימים לטבלת האדומים העונתית שם. מופיעים שחקנים בלבד, בלי מאמנים ואנשי צוות.</li>
     <li>מועדים של משחקים רחוקים עוד עשויים לזוז. כשהשעה לא נקבעה כתוב ״השעה טרם נקבעה״.</li>
     <li>הורדת נקודות מופיעה בגרף מהמועד שבו נכנסה לתוקף: אצל עירוני טבריה 6 נקודות מתחילת העונה, ועוד 3 מ־<bdi>22.11.26</bdi>. לכן הקו שלה מתחיל מתחת לאפס. בעונות העבר ההורדה מחושבת מתחילת העונה.</li>
     <li>קווי הירידה מחושבים מתוצאות העבר באתר מנהלת הליגות. הורדות נקודות מהעבר נכללו רק כשנמצא להן אישור: הפועל ת״א (<bdi>2016/17</bdi>), הפועל עכו (<bdi>2017/18</bdi>) ועירוני טבריה (<bdi>2025/26</bdi>). ייתכנו הורדות נוספות שלא נכללו.</li>
@@ -385,8 +390,8 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
   $('mine').innerHTML=mineG.filter(g=>g.hs!==null).reverse().map(g=>{const[a,b]=by(g,ME),k=res(a,b);return`<li><span>${esc(g.home===ME?g.away:g.home)}<small>מחזור ${g.round} · ${L(short(g.date))} · ${g.home===ME?'משחק בית':'משחק חוץ'}</small></span><span class="tag w${P[k]}">${C[k]} ${sc(a,b)}</span></li>`}).join('');
   const rounds=[...new Set(G.map(g=>g.round))].sort((a,b)=>a-b), lastR=Math.max(...done.map(g=>g.round),1);
   const dial=$('rnd');let cr=0;dial.innerHTML=rounds.map(r=>`<span>${r}</span>`).join('');dial.setAttribute('aria-valuemin',rounds[0]);dial.setAttribute('aria-valuemax',rounds.at(-1));
-  const out=g=>g.hs===null?'טרם שוחק':g.hs===g.as?`תיקו ${sc(g.hs,g.as)}`:`ניצחון ${sc(g.hs,g.as)} ל${esc(g.hs>g.as?g.home:g.away)}`;
-  const drawR=()=>$('all').innerHTML=G.filter(g=>g.round===cr).map(g=>`<li style="grid-template-columns:minmax(0,1fr)"><span>${esc(g.home)} – ${esc(g.away)}<small>${g.date?L(short(g.date)):'המועד טרם נקבע'}${g.hs===null?' · '+hour(g):''}</small><b>${out(g)}</b></span></li>`).join('');
+  const side=(g,k)=>{const c=k==='h'?g.home:g.away,n=k==='h'?g.hs-g.as:g.as-g.hs;return`<span class="sd ${k}${g.hs!==null&&n>0?' win':''}"><img src="${logo(c)}" alt=""><span><b>${esc(c)}</b><small>${k==='h'?'בית':'חוץ'}</small>${(g.reds||[]).filter(r=>r[0]===k).map(r=>`<small class="rc"><i role="img" aria-label="כרטיס אדום"></i>${esc(r[2])} ${L(r[1]+"'")}</small>`).join('')}</span></span>`};
+  const drawR=()=>{const l=G.filter(g=>g.round===cr);$('all').innerHTML=l.map(g=>`<li>${side(g,'h')}<span class="mid">${g.hs===null?`<b class="no">${g.time?L(g.time):'–'}</b>`:`<b><span>${g.hs}</span><span>–</span><span>${g.as}</span></b>`}<small>${g.date?L(short(g.date)):'המועד טרם נקבע'}</small>${g.hs===null?'<small>טרם שוחק</small>':''}</span>${side(g,'a')}</li>`).join('')+(l.some(g=>g.hs!==null&&!g.reds)?'<li class="nt">כרטיסים אדומים עוד לא נבדקו בכל המשחקים במחזור הזה.</li>':'')};
   // round dial: a sideways scroller; the number resting in the middle is the round shown
   const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2}, tick=[...dial.children];
   const setR=i=>{if(rounds[i]===cr)return;cr=rounds[i];tick.forEach((t,j)=>t.classList.toggle('on',j===i));dial.setAttribute('aria-valuenow',cr);dial.setAttribute('aria-valuetext','מחזור '+cr);drawR()};

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild results.json from KOP, checked against Sport5 and football.co.il.
 Usage: update.py results.json   Exit 0 = saved or unchanged, 2 = mismatch (nothing saved)."""
-import datetime, html, json, re, subprocess, sys
+import collections, datetime, html, json, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 OUT = sys.argv[1]
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'
 def get(u): return subprocess.run(['curl','-sSfL','-m','60','--retry','2','-A',UA,u],check=True,capture_output=True).stdout.decode()
@@ -66,6 +67,52 @@ for c,r in t.items():
 if bad: stop(bad+warn)
 print('Table matches Sport5 for all 14 clubs.'); 
 if warn: print('Note, league site differs from KOP (KOP + Sport5 agree):', *warn, sep='\n  ')
+# --- red cards (players only) from Walla's match reports. "reds" on a game = [side, minute, surname]; [] = checked, none; absent = not checked.
+# Kept only when the season totals per player equal Walla's red-card table. A failure here never blocks the scores.
+WALLA = {'הפועל פתח תקוה':'הפועל פתח תקווה','מכבי פתח תקוה':'מכבי פתח תקווה','עירוני קרית שמונה':'עירוני קריית שמונה','בית"ר ירושלים':'בית״ר ירושלים'}
+def body(u): return re.sub(r'<(script|style)[\s\S]*?</\1>','',get('https://sports.walla.co.il/'+u))
+def add_reds():
+    table = collections.Counter()
+    page = body('stats?leagueId=2913&stat=8'); rows = re.findall(r'<td class="entity"><a [^>]*>(.*?)</a></td><td class="team">(.*?)</td><td class="stat">(\d+)</td>', page)
+    for name,club,n in rows:  # "first <!-- --> last", or one name only
+        club = text(club); last = text(name.split('<!-- -->')[-1])
+        if club and WALLA.get(club,club) in CLUBS and last: table[(WALLA.get(club,club),last)] += int(n)
+    if not rows or len(table) != page.count('<td class="stat">'): raise ValueError('red-card table not read in full')
+    def one(a):
+        g,item = a; out = []
+        b = body('item/'+item); i = b.find('מהלך המשחק')
+        if i < 0: return None
+        for e in re.findall(r'<div class="css-d7ebz2">(.*?)</p>', b[i:], re.S):
+            if 'icon-with-bgcolor red' not in e: continue
+            t = text(e.split('class="text-content">')[-1]); m = re.search(r'<span>(\d+)</span>', e)
+            who = sorted((t.find(n),-len(n),c,n) for c,n in table if c in (g['home'],g['away']) and n in t)
+            if not who or not m: return None  # never guess the player
+            out.append(['h' if who[0][2]==g['home'] else 'a', int(m[1]), who[0][3]])
+        return out
+    def check(todo):
+        rounds = sorted({g['round'] for g in todo if g['round'] <= 26}); jobs = []
+        with ThreadPoolExecutor(5) as ex:
+            for r,b in zip(rounds, ex.map(lambda r: body(f'leagueround/{25763+r}'), rounds)):
+                for art in re.findall(r'<article.*?</article>', b, re.S):
+                    c = [text(x) for x in re.findall(r'<span class="team">(.*?)</span>', art, re.S)]; it = re.search(r'href="/item/(\d+)"', art)
+                    c = [WALLA.get(x,x) for x in c]
+                    jobs += [(g,it[1]) for g in todo if it and g['round']==r and [g['home'],g['away']]==c]
+            return {(g['round'],g['home'],g['away']):v for (g,_),v in zip(jobs, ex.map(one, jobs)) if v is not None}
+    done = [g for g in games if g['hs'] is not None]; k3 = lambda g:(g['round'],g['home'],g['away'])
+    known = {k3(g):g['reds'] for g in old['games'] if 'reds' in g}
+    total = lambda f: collections.Counter((k[1] if x[0]=='h' else k[2], x[2]) for k,v in f.items() for x in v)
+    found = {**known, **check([g for g in done if k3(g) not in known])}
+    if total(found) != table: found = check(done)  # a card was corrected or missed: read every report again
+    ok = total(found) == table
+    if not ok: print('Red cards differ from the Walla table, new ones left out:', dict(table-total(found)), dict(total(found)-table)); found = known
+    for g in done:
+        if k3(g) in found: g['reds'] = found[k3(g)]
+    print(f"Red cards: {sum(map(len,found.values()))} in {len(found)} of {len(done)} matches{', matching the Walla table' if ok else ''}.")
+try: add_reds()
+except Exception as e:
+    print('Red cards not updated:', e); known = {(g['round'],g['home'],g['away']):g['reds'] for g in old['games'] if 'reds' in g}
+    for g in games:
+        if (g['round'],g['home'],g['away']) in known: g['reds'] = known[(g['round'],g['home'],g['away'])]
 # --- report and save
 key = lambda g:(g['round'],g['home'],g['away']); was = {key(g):g for g in old['games']}; ch=[]
 for g in games:
