@@ -84,6 +84,7 @@ details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:44px
 .dialw:after{content:"";position:absolute;inset-block:0;left:50%;width:72px;margin-left:-36px;background:var(--red)}
 .dial{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - 32px);touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000);mask-image:linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000)}.dial::-webkit-scrollbar{display:none}
 .dial span{flex:0 0 64px;scroll-snap-align:center;text-align:center;padding:26px 0 8px;font-size:22px;font-weight:700;line-height:38px;color:#b9b9b9;cursor:pointer}.dial .on{color:#fff;font-size:36px;font-weight:900}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.hd button{flex:none;font-size:15px}
 .shop{list-style:none;padding:0;margin-top:14px}.shop li{border-top:1px solid var(--line);padding:12px 0}.shop b{display:block;font-size:19px}.shop p{color:#ddd;font-size:16px}.src{font-size:13px;color:var(--mute)}
 .fire{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}@media(min-width:860px){.fire{grid-template-columns:1fr 1fr}.gs{grid-template-columns:400px minmax(0,1fr);gap:56px;align-items:center}}
 .shop .dl{color:#7db4ff;font-weight:700}.joke{background:#2f86ff;color:#000;padding:16px;margin-top:24px;font-weight:500}.joke ul{padding-inline-start:20px;margin-top:6px}.joke li+li{margin-top:6px}
@@ -170,8 +171,8 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
   <h2>מה צריך על האש כדי להישאר</h2>
   <div class="gs"><div class="cook"><div id="duck"></div><div id="gsay" class="vh" aria-live="polite"></div></div>
   <div><div class="heat"><b id="gp">…</b><div aria-live="polite"><h3>סיכוי להישאר בליגת העל</h3><span class="src" id="gn"></span></div></div><div class="sk" id="sk"></div><p id="goal" class="goal"></p><button id="gclr" style="margin-top:18px" disabled>איפוס המנגל</button><p class="src" id="gs2" style="margin-top:14px">הבחירות כאן ובחלק ״מה יקרה מכאן״ משותפות, והאיפוס מנקה את כולן.</p></div></div>
-  <div class="fire"><div><h3>רשימת הקניות</h3><p class="src" id="asof"></p><ul class="shop" id="shop" aria-live="polite"></ul><button id="moreS">עוד פריטים</button><div class="joke"><h3>ומה שהברווז דורש</h3><ul id="jokes"></ul><button id="moreJ" style="margin-top:12px">עוד דרישות</button></div></div>
-  <div><h3>סיפורים ליד האש</h3><ul class="shop" id="tales" aria-live="polite"></ul><button id="more">עוד סיפורים</button></div></div>
+  <div class="fire"><div><div class="hd"><h3>רשימת הקניות</h3><button id="moreS">עוד פריטים</button></div><p class="src" id="asof"></p><ul class="shop" id="shop" aria-live="polite"></ul><div class="joke"><div class="hd"><h3>ומה שהברווז דורש</h3><button id="moreJ">עוד דרישות</button></div><ul id="jokes"></ul></div></div>
+  <div><div class="hd"><h3>סיפורים ליד האש</h3><button id="more">עוד סיפורים</button></div><ul class="shop" id="tales" aria-live="polite"></ul></div></div>
 </div></section>
 
 <section id="about" class="alt"><div class="w">
