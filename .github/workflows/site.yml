@@ -1,0 +1,36 @@
+name: Update scores and publish site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 5 * * 2,4"   # Tuesday and Thursday, 07:41 in Israel (08:41 in summer)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Saves only when the rebuilt table matches Sport5; otherwise it stops here and the site keeps its last good data.
+      - name: Update scores
+        if: github.event_name != 'push'
+        run: |
+          python3 update.py site/results.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/results.json
+          git diff --cached --quiet || (git commit -m "Update scores" && git push)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הפועל ירושלים 2026/27</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="הפועל ירושלים 2026/27">
+<meta property="og:description" content="עמוד אוהדים לא רשמי: טבלה, תוצאות, גרף עונה וברווז">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--red:#D10707;--bg:#000;--panel:#141414;--line:#333;--ink:#fff;--mute:#b9b9b9}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-padding-top:56px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+bdi{white-space:nowrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,8.6vw,60px);font-weight:900;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(28px,6vw,42px);font-weight:900;line-height:1.1}
+h3{font-size:18px;font-weight:700}
+a{color:inherit}
+.w{max-width:1120px;margin:auto;padding-inline:16px}
+section{padding-block:44px}
+section>.w>p{color:var(--mute);max-width:62ch;margin-top:8px}
+.top{display:flex;justify-content:space-between;gap:12px;padding-block:12px;font-size:14px}
+.top b{font-weight:900;font-size:16px}.top span{color:var(--mute)}
+nav{background:var(--red);position:sticky;top:0;z-index:5}
+nav .w{display:flex;justify-content:space-between;max-width:620px}
+nav a{padding:10px 4px;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+.ban{background:var(--red);border-block:4px solid #000}
+.ban img{display:block;width:min(74vw,440px);height:auto;margin:auto;padding-block:18px}
+footer img{display:block;background:var(--red);width:150px;height:auto;padding:12px;margin-bottom:14px}
+.hero{padding-block:28px 30px}
+.hero p{margin-top:12px;color:#ddd;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.facts div{border-top:3px solid var(--red);padding-top:6px}
+.facts dt,.lbl{font-size:14px;color:var(--mute)}.facts dd{margin:0;font-size:30px;font-weight:900;line-height:1.15}
+.facts dd small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+dl{margin:0}
+.next{background:#000;border-block:4px solid var(--red)}
+.next .w{display:grid;gap:4px;padding-block:18px}
+.next strong{font-size:clamp(24px,6.4vw,38px);font-weight:900;line-height:1.15}
+@media(min-width:760px){.next .w{grid-template-columns:auto 1fr auto;align-items:center;gap:24px}}
+.alt{background:#0d0d0d}
+label{display:block;font-size:14px;color:var(--mute);margin-top:18px}
+select,button{font:inherit;color:var(--ink);background:#1d1d1d;border:1px solid #6b6b6b;min-height:44px;padding:8px 12px;cursor:pointer}
+select{width:100%;max-width:380px;display:block;margin-top:4px;font-size:16px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.now{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:20px;border-top:3px solid var(--red);padding-top:10px}
+.now div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;flex:1 1 280px}
+.now b{font-size:clamp(52px,15vw,76px);font-weight:900;line-height:1}.now span{max-width:34ch}.now small{display:block;color:var(--mute);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
+.key span{display:flex;align-items:center;gap:7px}.key i{width:24px;height:0;border-top:4px solid #fff}
+#chart{direction:ltr;margin-top:10px;touch-action:pan-y}
+#chart svg{display:block;width:100%;height:clamp(320px,56vw,480px);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media(max-width:699px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px 8px}.chips button{flex:none}}
+.chips button{display:flex;align-items:center;gap:7px;padding:4px 10px 4px 12px;font-size:14px;border-width:2px;border-color:#444}
+.chips [aria-pressed=true]{border-color:var(--c);background:#262626;font-weight:700;box-shadow:inset 0 -4px var(--c)}
+.bd{width:28px;height:28px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;flex:none}
+#read{padding-top:8px}#read h3{margin-bottom:4px}
+#read div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-block:7px;font-size:15px}
+#read small{display:block;color:var(--mute);font-size:14px}#read .n{font-weight:900;white-space:nowrap}
+#read .bd{border:3px solid var(--c);width:34px;height:34px}
+details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:500}
+.dk{display:block;width:100%;height:auto}
+.gs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:22px}
+.cook{max-width:440px;width:100%;margin-inline:auto}button:disabled{opacity:.45;cursor:default}.coal{fill:#5a5a5a}.coal.on{fill:#ff5a1f}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.heat{display:flex;align-items:center;gap:14px;border-top:3px solid var(--red);padding-top:12px}.heat>b{font-size:clamp(60px,18vw,92px);font-weight:900;line-height:1}
+.sk{display:grid;gap:18px;margin-top:18px}.sk .t{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.sk .t span{color:var(--mute);font-size:14px;white-space:nowrap}
+.rod{position:relative;display:flex;gap:8px;padding-inline:26px 44px}.rod:before{content:"";position:absolute;inset-inline:0;top:50%;height:5px;margin-top:-2px;background:#c9c9c9}
+.rod button{position:relative;flex:1;border:3px solid #000;background:#3a3a3a;color:#fff;font-weight:700;padding-inline:4px}.rod button:first-child{background:#5a3323}.rod button[aria-pressed=true]{background:#fff;color:#000}
+.shop{list-style:none;padding:0;margin-top:14px}.shop li{border-top:1px solid var(--line);padding:12px 0}.shop b{display:block;font-size:19px}.shop p{color:#ddd;font-size:16px}.src{font-size:13px;color:var(--mute)}
+.fire{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}@media(min-width:860px){.fire{grid-template-columns:1fr 1fr}.gs{grid-template-columns:400px minmax(0,1fr);gap:56px;align-items:center}}
+.shop .dl{color:#7db4ff;font-weight:700}.joke{background:#2f86ff;color:#000;padding:16px;margin-top:24px;font-weight:500}.joke ul{padding-inline-start:20px;margin-top:6px}.joke li+li{margin-top:6px}
+.scroll{overflow-x:auto}
+#cmpT table{margin:6px 0 18px}#cmpT caption{text-align:start;font-weight:700;padding-bottom:4px}#cmpT th:first-child,#cmpT td:first-child{text-align:start}#cmpT td{font-size:15px;padding-block:8px}#cmpT i{display:inline-block;width:12px;height:12px;margin-inline-end:7px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:500;color:var(--mute);text-align:center;padding:8px 3px}
+td{padding:10px 3px;text-align:center;border-top:1px solid var(--line)}
+#tbl th:nth-child(2),#tbl td:nth-child(2){text-align:start}
+#tbl td:last-child{font-weight:900}
+.tm{display:flex;align-items:center;gap:8px;line-height:1.25}
+@media(max-width:480px){#tbl td{padding-inline:2px;font-size:15px}.tm{gap:6px}.tm .bd{width:26px;height:26px}}
+#tbl .me{background:var(--red);font-weight:700}#tbl .cut td{border-top:3px dashed var(--red)}
+#tbl .wide{display:none}@media(min-width:620px){#tbl .wide{display:table-cell}}
+.pred{display:grid;gap:0;margin-top:18px}
+.pred>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-block:8px}
+.pred small,.res small{display:block;color:var(--mute);font-size:14px}
+.seg{display:flex}.seg button{width:58px;padding:0;margin-inline-start:-1px;font-size:14px}
+.seg [aria-pressed=true]{background:var(--red);border-color:#fff;font-weight:700;position:relative}
+.sum{background:var(--red);padding:16px;margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.sum b{font-size:58px;font-weight:900;line-height:1}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(min-width:820px){.pred{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}}
+.two>div{margin-top:22px}
+.res{list-style:none;margin:10px 0 0;padding:0}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-block:9px}
+.tag{padding:3px 9px;font-weight:700;font-size:15px;border:1px solid #777;text-align:center}
+.tag.w3{background:#fff;color:#000;border-color:#fff}.tag.w0{background:var(--red);border-color:var(--red)}
+.lims{margin:16px 0 0;padding-inline-start:20px;max-width:70ch}.lims li{margin-bottom:8px}
+footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;color:var(--mute)}
+#err{background:var(--red);padding:16px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="w top"><b>הפועל ירושלים</b><span>עמוד אוהדים לא רשמי</span></header>
+<nav aria-label="חלקי העמוד"><div class="w"><a href="#graph">הגרף</a><a href="#predict">חיזוי</a><a href="#results">תוצאות</a><a href="#table">טבלה</a><a href="#grill">המנגל</a><a href="#about">הנתונים</a></div></nav>
+<div id="err" role="alert" hidden></div>
+<main>
+<div class="ban"><img src="logos/lo-tered.png" alt="הפועל לא תרד!" width="920" height="644"></div>
+<div class="w hero">
+  <div><h1 id="head">טוענים את העונה…</h1><p id="sub"></p></div>
+  <dl class="facts" id="facts"></dl>
+</div>
+<div class="next"><div class="w" id="next"></div></div>
+
+<section id="graph"><div class="w">
+  <h2>משחק אחר משחק</h2>
+  <p>כמה נקודות נצברו אחרי כל משחק, מול מה שהספיק או לא הספיק לקבוצות בעשר העונות הקודמות.</p>
+  <h3 style="margin-top:20px">בחרו עד ארבע קבוצות או עונות להשוואה</h3>
+  <div class="chips" id="chT" role="group" aria-label="קבוצות העונה"></div>
+  <div class="chips" id="chS" role="group" aria-label="עונות קודמות של הפועל"></div>
+  <div class="acts"><button id="near">הקרובות בטבלה</button><button id="ends">הראשונה והאחרונה</button><button id="none">ניקוי ההשוואה</button></div>
+  <p id="full" role="status" style="font-size:14px"></p>
+  <div class="now" id="now" aria-live="polite"></div>
+  <div class="key" id="key"></div>
+  <div id="chart"></div>
+  <div id="cmpT"></div>
+  <div id="read" aria-live="polite"></div>
+  <details><summary>איך קוראים את קווי הירידה</summary><p><b><bdi>0%</bdi></b>: אף קבוצה שהגיעה לקו הזה באותו שלב לא ירדה. <b><bdi>50%</bdi></b>: הנקודה שבה הסיכוי לרדת היה שקול, לפי התאמה סטטיסטית. <b><bdi>100%</bdi></b>: כל קבוצה שהייתה על הקו או מתחתיו ירדה. הקווים מבוססים על <span id="hs"></span>. בתחילת העונה קו שיוצא מתחת לאפס לא מוצג.</p></details>
+  <details><summary>הגרף כטבלה</summary><div class="scroll"><table id="gt"></table></div></details>
+</div></section>
+
+<section id="predict" class="alt"><div class="w">
+  <h2>מה יקרה מכאן</h2>
+  <p>בחרו תוצאה לכל משחק שנשאר. הבחירות נשמרות בדפדפן הזה ומופיעות בגרף כקו לבן מקווקו.</p>
+  <div class="sum" aria-live="polite"><b id="pN"></b><div id="pT"></div></div>
+  <div class="acts"><button id="allW">הכול ניצחונות</button><button id="allD">הכול תיקו</button><button id="allL">הכול הפסדים</button><button id="clr">ניקוי</button></div>
+  <div class="pred" id="pred"></div>
+</div></section>
+
+<section id="results"><div class="w">
+  <h2>כל התוצאות</h2>
+  <div class="two"><div><h3>הפועל ירושלים</h3><ul class="res" id="mine"></ul></div>
+  <div><h3>כל הליגה</h3><label for="rnd">מחזור</label><select id="rnd"></select><ul class="res" id="all"></ul></div></div>
+</div></section>
+
+<section id="table" class="alt"><div class="w">
+  <h2>טבלת ליגת העל</h2>
+  <div style="margin-top:16px"><table id="tbl"></table></div>
+  <div id="ded" style="margin-top:14px;max-width:70ch"></div>
+</div></section>
+
+<section id="grill"><div class="w">
+  <h2>מה צריך על האש כדי להישאר</h2>
+  <p id="goal"></p>
+  <div class="gs"><div class="cook"><div id="duck"></div><div id="gsay" class="vh" aria-live="polite"></div></div>
+  <div><div class="heat"><b id="gp">…</b><div aria-live="polite"><h3>סיכוי להישאר בליגת העל</h3><span class="src" id="gn"></span></div></div><div class="sk" id="sk"></div><button id="gclr" style="margin-top:18px" disabled>איפוס המנגל</button><p class="src" id="gs2" style="margin-top:14px">הבחירות כאן ובחלק ״מה יקרה מכאן״ משותפות, והאיפוס מנקה את כולן.</p></div></div>
+  <div class="fire"><div><h3>רשימת הקניות</h3><p class="src" id="asof"></p><ul class="shop" id="shop" aria-live="polite"></ul><button id="moreS">עוד פריטים</button><div class="joke"><h3>ומה שהברווז דורש</h3><ul id="jokes"></ul><button id="moreJ" style="margin-top:12px">עוד דרישות</button></div></div>
+  <div><h3>סיפורים ליד האש</h3><ul class="shop" id="tales" aria-live="polite"></ul><button id="more">עוד סיפורים</button></div></div>
+</div></section>
+
+<section id="about" class="alt"><div class="w">
+  <h2>על הנתונים</h2>
+  <p>עדכון אחרון: <b id="upd" style="color:#fff"></b></p>
+  <ul class="lims">
+    <li>התוצאות והמועדים מגיעים מאתר KOP. הטבלה מחושבת מהם מחדש ונשמרת רק אם היא זהה לטבלה של ערוץ הספורט. העדכון נעשה פעמיים בשבוע, כך שמשחק שהסתיים היום עשוי להופיע רק בעדכון הבא.</li>
+    <li>מועדים של משחקים רחוקים עוד עשויים לזוז. כשהשעה לא נקבעה כתוב ״השעה טרם נקבעה״.</li>
+    <li>הורדת נקודות מופיעה בגרף מהמועד שבו נכנסה לתוקף: אצל עירוני טבריה 6 נקודות מתחילת העונה, ועוד 3 מ־<bdi>22.11.26</bdi>. לכן הקו שלה מתחיל מתחת לאפס. בעונות העבר ההורדה מחושבת מתחילת העונה.</li>
+    <li>קווי הירידה מחושבים מתוצאות העבר באתר מנהלת הליגות. הורדות נקודות מהעבר נכללו רק כשנמצא להן אישור: הפועל ת״א (<bdi>2016/17</bdi>), הפועל עכו (<bdi>2017/18</bdi>) ועירוני טבריה (<bdi>2025/26</bdi>). ייתכנו הורדות נוספות שלא נכללו.</li>
+    <li>שתי קבוצות ירדו בכל אחת מהעונות האלה, ו״המרחק מהקו״ מניח שגם העונה יורדות שתיים.</li>
+    <li>״אחוז הירידה כרגע״ הוא הערכה סטטיסטית: איזה חלק מהקבוצות עם מספר נקודות כזה באותו שלב ירדו בעבר. הוא לא מתחשב ביריבות שנשארו, בסגל או במצב שאר הקבוצות העונה.</li>
+    <li>״סיכוי להישאר״ במנגל שונה מ״אחוז הירידה״ שמעל הגרף. הוא מגיע מאלפי הדמיות של המשך העונה, לפי השערים של כל קבוצה, המשחקים שנשארו ומצב הטבלה. בבדיקה על עשר העונות הקודמות הוא היה מדויק בערך כמו אחוז הירידה.</li>
+    <li>הסיפורים וה״נתונים״ במנגל אמיתיים ומקושרים למקור. מה שהברווז אומר ודורש הוא בדיחה.</li>
+    <li>עשר עונות הן מדגם קטן. הקווים מתארים מה קרה בעבר ואינם תחזית.</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="w"><img src="logos/lo-tered.png" alt="" width="920" height="644">עמוד אוהדים פרטי ולא רשמי. אין לו קשר למועדון, לעמותה או למנהלת הליגות.</div></footer>
+
+<script src="duck.js"></script><script src="engine.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), ME='הפועל ירושלים', C={w:'ניצחון',d:'תיקו',l:'הפסד'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const L=s=>`<bdi dir="ltr">${esc(s)}</bdi>`, sg=n=>L(n>0?'+'+n:n<0?'−'+-n:'0');
+const pts=n=>n===1?'נקודה אחת':n===2?'שתי נקודות':n===0?'0 נקודות':`${L(n<0?'−'+-n:n)} נקודות`;
+const plu=(n,one,many)=>n===1?one:`${n} ${many}`;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const long=s=>pd(s).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const short=s=>pd(s).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'});
+const hour=g=>g.time?`בשעה ${L(g.time)}`:'השעה טרם נקבעה';
+const sc=(a,b)=>L(Math.max(a,b)+'–'+Math.min(a,b));
+const by=(g,t)=>g.home===t?[g.hs,g.as]:[g.as,g.hs];
+const res=(a,b)=>a>b?'w':a===b?'d':'l';
+const P={w:3,d:1,l:0};
+const store={get(){try{return JSON.parse(localStorage.getItem('hj2627'))||{}}catch{return{}}},set(v){try{localStorage.setItem('hj2627',JSON.stringify(v))}catch{}}};
+const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+
+Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
+  const G=R.games.slice().sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||(a.time||'99').localeCompare(b.time||'99')||a.round-b.round);
+  const done=G.filter(g=>g.hs!==null), clubs=[...new Set(G.flatMap(g=>[g.home,g.away]))];
+  const ded={}; R.deductions.forEach(d=>ded[d.club]=(ded[d.club]||0)+d.points);
+  const bottom=new Set(G.filter(g=>g.stage==='bottom').flatMap(g=>[g.home,g.away]));
+  // table
+  const T=clubs.map(c=>{const r={c,p:0,w:0,d:0,l:0,f:0,a:0,run:[0],gs:[]},cut=R.deductions.filter(d=>d.club===c).map(d=>({...d}));
+    const take=dt=>cut.reduce((n,d)=>!d.used&&(!d.date||(dt&&d.date<=dt))?(d.used=1,n+d.points):n,0);r.run[0]=-take(null)||0;
+    done.forEach(g=>{if(g.home!==c&&g.away!==c)return;const[x,y]=by(g,c),k=res(x,y);r.p++;r[k]++;r.f+=x;r.a+=y;r.run.push(r.run.at(-1)-take(g.date)+P[k]);r.gs.push([g.home===c?g.away:g.home,+(g.home===c),x,y,g])});
+    r.run[r.run.length-1]-=take('9999');r.pt=r.run.at(-1);r.low=bottom.has(c)?1:0;return r})
+    .sort((a,b)=>a.low-b.low||b.pt-a.pt||(b.f-b.a)-(a.f-a.a)||b.w-a.w||b.f-a.f);
+  const pos=T.findIndex(r=>r.c===ME)+1, me=T[pos-1], N=T.length, safe=pos<=N-2;
+  const gap=safe?me.pt-T[N-2].pt:T[N-3].pt-me.pt;
+  const mineG=G.filter(g=>g.home===ME||g.away===ME), left=mineG.filter(g=>g.hs===null);
+  // hero
+  const low=H.clubs[me.p-1]?.filter(x=>x[0]<=me.pt)||[], lowD=low.filter(x=>x[1]).length;
+  $('head').innerHTML=`מקום ${pos}, `+(gap===0?(safe?'בלי מרווח מעל הקו האדום':'מתחת לקו האדום רק בהפרש השערים'):`${pts(gap)} ${safe?'מעל':'מתחת ל'}${safe?' ה':''}קו האדום`);
+  $('sub').innerHTML=`אחרי ${plu(me.p,'משחק אחד','משחקים')}: ${plu(me.w,'ניצחון אחד','ניצחונות')}, ${me.d} תיקו, ${plu(me.l,'הפסד אחד','הפסדים')}. `+
+    (low.length?`בעשר העונות הקודמות היו ${plu(low.length,'קבוצה אחת','קבוצות')} עם ${pts(me.pt)} או פחות בשלב הזה, ו־${lowD} מהן ירדו.`:me.p?'בעשר העונות הקודמות לאף קבוצה לא היו כל כך מעט נקודות בשלב הזה.':'');
+  $('facts').innerHTML=`<div><dt>מקום</dt><dd>${pos}<small>מתוך ${N}</small></dd></div>
+    <div><dt>${safe?'מעל הקו האדום':'עד חוף מבטחים'}</dt><dd>${gap}<small>${safe?'נק׳ יותר מ':'נק׳ פחות מ'}${esc(T[safe?N-2:N-3].c)}, מקום ${safe?N-1:N-2}</small></dd></div>
+    <div><dt>הפרש שערים</dt><dd>${sg(me.f-me.a)}<small>${me.f} זכות, ${me.a} חובה</small></dd></div>`;
+  // next match
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const nx=left.find(g=>g.date&&pd(g.date)>=today)||left[0];
+  if(nx){const days=nx.date?Math.round((pd(nx.date)-today)/864e5):null;
+    $('next').innerHTML=`<span class="lbl">משחק הליגה הבא<br>מחזור ${nx.round}</span><strong>${esc(nx.home)} – ${esc(nx.away)}</strong><span>${nx.date?`${esc(long(nx.date))}<br>${hour(nx)}`:'המועד טרם נקבע'}${days===null?'':` · ${days<0?'ממתין לתוצאה':days===0?'היום':days===1?'מחר':days===2?'מחרתיים':`בעוד ${days} ימים`}`}</span>`;
+  }else $('next').innerHTML='<strong>אין כרגע משחק ליגה בלוח</strong>';
+  // compare
+  const LG={'מכבי תל אביב':4536,'הפועל תל אביב':4530,'הפועל באר שבע':4554,'מכבי נתניה':4545,'מכבי חיפה':4539,'בית״ר ירושלים':4524,'בני סכנין':15960,'הפועל חיפה':14316,'מכבי פתח תקווה':15006,'הפועל רמת גן':4551,'עירוני קריית שמונה':4563,'הפועל פתח תקווה':4542,'הפועל ירושלים':7020,'עירוני טבריה':12039};
+  const logo=c=>LG[c]?`logos/${LG[c]}.png`:'', bd=(c,st='')=>LG[c]?`<img class="bd" style="${st}" src="${logo(c)}" alt="">`:'';
+  // club colours; clubs that wear red get pink and coral shades, since red here means relegation
+  const CC={'מכבי תל אביב':'#ffe100','מכבי נתניה':'#ffa51f','בית״ר ירושלים':'#b8a13a','מכבי חיפה':'#12a854','הפועל תל אביב':'#ff7fae','הפועל באר שבע':'#ffb9a3','בני סכנין':'#f3d3e2','הפועל רמת גן':'#c98b96','הפועל חיפה':'#d95fd0','מכבי פתח תקווה':'#2f74ff','הפועל פתח תקווה':'#58c4ff','עירוני קריית שמונה':'#9a86ff','עירוני טבריה':'#2fd6c3'},
+    SC={'2025/26':'#c9c9c9','2024/25':'#8d99a6','2023/24':'#c7b299','2022/23':'#a3b88c','2021/22':'#8c7a6b'}, colOf=k=>k?(k[0]==='s'?SC:CC)[k.slice(2)]||'#ddd':null, S=store.get(); S.pick=S.pick||{};
+  $('hs').innerHTML=`עונות ${L('2016/17')} עד ${L('2025/26')}`;
+  const okKey=k=>k[0]==='s'?!!H.hapoel[k.slice(2)]:k.slice(2)!==ME&&T.some(r=>r.c===k.slice(2));
+  if(!Array.isArray(S.sel))S.sel=['s:'+Object.keys(H.hapoel).at(-1),null,null,null];
+  S.sel=[0,1,2,3].map(i=>S.sel[i]&&okKey(S.sel[i])?S.sel[i]:null);   // slot = colour, so a line keeps its colour
+  const cmps=()=>S.sel.map((k,i)=>{if(!k)return null;const v=k.slice(2);
+    if(k[0]==='s'){const h=H.hapoel[v];return{k,col:colOf(k),c:ME,n:`הפועל, ${L(v)}`,run:[0,...h.pts],gs:h.games}}
+    const r=T.find(r=>r.c===v);return{k,col:colOf(k),c:v,n:esc(v),run:r.run,gs:r.gs,nx:G.filter(g=>g.hs===null&&(g.home===v||g.away===v))}}).filter(Boolean);
+  const chip=(k,c,t)=>`<button data-k="${esc(k)}">${bd(c)}<span>${t}</span></button>`;
+  $('chT').innerHTML=T.filter(r=>r.c!==ME).map(r=>chip('c:'+r.c,r.c,esc(r.c))).join('');
+  $('chS').innerHTML=Object.keys(H.hapoel).reverse().map(s=>chip('s:'+s,ME,`עונת ${L(s)}`)).join('');
+  const marks=()=>document.querySelectorAll('.chips button').forEach(b=>{const i=S.sel.indexOf(b.dataset.k);b.setAttribute('aria-pressed',i>=0);b.style.setProperty('--c',i>=0?colOf(b.dataset.k):'#444')});
+  // predictor
+  const id=g=>g.round+'|'+g.home+'|'+g.away;
+  const proj=()=>{const r=[me.pt];left.forEach(g=>{const k=S.pick[id(g)];if(k)r.push(r.at(-1)+P[k])});return r};
+  $('pred').innerHTML=left.map((g,i)=>`<div><span>${esc(g.home===ME?g.away:g.home)}<small>מחזור ${g.round}${g.date?' · '+L(short(g.date)):''} · ${g.home===ME?'משחק בית':'משחק חוץ'}</small></span><span class="seg" role="group" aria-label="תוצאה מול ${esc(g.home===ME?g.away:g.home)}">${['w','d','l'].map(k=>`<button data-i="${i}" data-k="${k}">${C[k]}</button>`).join('')}</span></div>`).join('')||'<p>לא נשארו משחקים בלוח.</p>';
+  const drawP=()=>{const r=proj(),n=r.length-1,g=me.p+n,p=r.at(-1);
+    document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',S.pick[id(left[b.dataset.i])]===b.dataset.k));
+    $('pN').innerHTML=L(p);
+    const near=(H.clubs[g-1]||[]).filter(x=>Math.abs(x[0]-p)<=1), nd=near.filter(x=>x[1]).length, ln=H.lines[g-1];
+    $('pT').innerHTML=(n?`נקודות אחרי ${g} משחקים, עם ${plu(n,'משחק אחד שבחרתם','משחקים שבחרתם')}. `:'נקודות היום. בחרו תוצאות כדי לראות לאן זה מוביל. ')+
+      (!ln?'':p>=ln.safe?'בעשר העונות הקודמות אף קבוצה עם מאזן כזה בשלב הזה לא ירדה.':p<=ln.down?'בעשר העונות הקודמות כל קבוצה עם מאזן כזה בשלב הזה ירדה.':near.length?`בעבר, מתוך ${plu(near.length,'קבוצה אחת','קבוצות')} במרחק של עד נקודה מזה, ${nd} ירדו.`:'בעבר לא הייתה קבוצה עם מאזן דומה בשלב הזה.')};
+  // relegation share for a points total after g games: the lines' own rule at the ends, the fitted curve between
+  const risk=(g,p)=>{const l=H.lines[g-1];if(!l)return null;if(p>=l.safe)return 0;if(p<=l.down)return 100;return Math.max(1,Math.min(99,Math.round(100/(1+Math.exp(-l.k*(p-l.m))))))};
+  const drawN=()=>{const pr=proj(),n=pr.length-1,a=risk(me.p,me.pt),b=n?risk(me.p+n,pr.at(-1)):null;
+    $('now').innerHTML=(a===null?'':`<div><b>${L(a+'%')}</b><span>אחוז הירידה כרגע<small>${pts(me.pt)} אחרי ${plu(me.p,'משחק אחד','משחקים')}, לפי עשר העונות הקודמות</small></span></div>`)+
+      (b===null?'':`<div><b>${L(b+'%')}</b><span>לפי החיזוי שלכם<small>${pts(pr.at(-1))} אחרי ${me.p+n} משחקים</small></span></div>`)};
+  // chart
+  let geo=null, cur=me.p, shown=false;
+  // season numbers of the clubs on the graph, side by side
+  const drawC=()=>{const cl=S.sel.map((k,i)=>[k,i]).filter(([k])=>k?.startsWith('c:')).map(([k,i])=>[T.find(r=>r.c===k.slice(2)),colOf(k)]).filter(x=>x[0]);
+    $('cmpT').innerHTML=cl.length?`<table><caption>המספרים עד עכשיו</caption><thead><tr><th>קבוצה</th><th>מקום</th><th>נצ׳</th><th>ת׳</th><th>הפ׳</th><th>שערים</th><th>נק׳</th></tr></thead><tbody>`+
+      [[me,'#fff'],...cl].map(([r,c])=>`<tr><td><i style="background:${c}"></i>${esc(r.c)}</td><td>${T.indexOf(r)+1}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${L(r.f+'–'+r.a)}</td><td><b>${L(r.pt<0?'−'+-r.pt:r.pt)}</b></td></tr>`).join('')+'</tbody></table>':''};
+  const draw=()=>{drawC();
+    const cs=cmps(), pr=proj(), W=$('chart').clientWidth||340, Hh=Math.min(480,Math.max(320,innerWidth*.56)), m={l:30,r:58,t:44,b:42};
+    const gx=Math.max(33,me.p,...mineG.map((_,i)=>i+1)), all=[...me.run,...pr,...cs.flatMap(c=>c.run.slice(0,gx+1)),H.lines.at(-1).safe];
+    const y1=Math.ceil((Math.max(...all)+2)/10)*10, y0=Math.min(0,...me.run,...cs.flatMap(c=>c.run));
+    const X=g=>m.l+(W-m.l-m.r)*g/gx, Y=p=>m.t+(Hh-m.t-m.b)*(y1-p)/(y1-y0);
+    const path=(a,s=0)=>a.map((p,i)=>(i?'L':'M')+X(i+s).toFixed(1)+' '+Y(p).toFixed(1)).join('');
+    const ln=k=>H.lines.filter(l=>l[k]>=0).map((l,i)=>(i?'L':'M')+X(l.g).toFixed(1)+' '+Y(l[k]).toFixed(1)).join('');
+    const area=k=>{const a=H.lines.filter(l=>l[k]>=0);return a.length?`M${X(a[0].g)} ${Y(0)}`+a.map(l=>`L${X(l.g).toFixed(1)} ${Y(l[k]).toFixed(1)}`).join('')+`L${X(a.at(-1).g)} ${Y(0)}Z`:''};
+    const last=H.lines.at(-1); let s='';
+    for(let p=Math.ceil(y0/10)*10;p<=y1;p+=10)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="#2c2c2c"/><text x="${m.l-6}" y="${Y(p)+4}" text-anchor="end" fill="#b9b9b9">${p<0?'−'+-p:p}</text>`;
+    for(const g of [1,5,10,15,20,26,33])if(g<=gx)s+=`<text x="${X(g)}" y="${Hh-m.b+18}" text-anchor="middle" fill="#b9b9b9">${g}</text>`;
+    s+=`<text x="${m.l+(W-m.l-m.r)/2}" y="${Hh-5}" text-anchor="middle" fill="#b9b9b9">מספר המשחק</text>`;
+    s+=['safe','mid','down'].map(k=>`<path d="${area(k)}" fill="#D10707" opacity=".17"/>`).join('');
+    s+=[['safe','0%','2 4'],['mid','50%','7 4'],['down','100%','']].map(([k,t,d])=>`<path d="${ln(k)}" fill="none" stroke="#ff5a5a" stroke-width="1.5" stroke-dasharray="${d}"/><text x="${X(last.g)+18}" y="${Y(last[k])+5}" fill="#fff">${t}</text>`).join('');
+    cs.forEach(c=>{if(c.run[0]<0)s+=`<text x="${X(1)+12}" y="${Math.min(Y(c.run[0])+5,Hh-m.b)}" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">\u2067${c.n} התחילה עם \u2066−${-c.run[0]}\u2069 (הורדת נקודות)\u2069</text>`});
+    // end badges: Hapoel first, the others step aside sideways when they would overlap
+    const put=[], place=(c,g,p,col,z)=>{const y0_=Y(p),x0=X(g),o=[];for(let R=0;R<=90;R+=6)for(let A=0;A<360;A+=R?15:360)o.push([x0+R*Math.cos(A*Math.PI/180),y0_+R*Math.sin(A*Math.PI/180)]);
+      const[x,y]=o.find(([a,b])=>a>=m.l+z/2&&a<=X(gx)+3&&b>=m.t+z/2&&b<=Hh-m.b-z/2&&put.every(q=>Math.hypot(q.x-a,q.y-b)>=(q.z+z)/2+3))||[x0,y0_];put.push({c,x,y,x0,y0:y0_,z,col})};
+    s+=cs.map(c=>`<path d="${path(c.run.slice(0,gx+1))}" fill="none" stroke="${c.col}" stroke-width="2.5" stroke-linejoin="round"/>`).join('');
+    if(pr.length>1)s+=`<path d="${path(pr,me.p)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 5"/>`;
+    s+=`<path d="${path(me.run)}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    place(ME,me.p,me.pt,'#fff',30);if(pr.length>1)place(ME,me.p+pr.length-1,pr.at(-1),'#fff',24);
+    cs.forEach(c=>{const g=Math.min(gx,c.run.length-1);place(c.c,g,c.run[g],c.col,24)});
+    s+=put.slice().reverse().map(q=>(Math.hypot(q.x-q.x0,q.y-q.y0)>1?`<line x1="${q.x0}" x2="${q.x}" y1="${q.y0}" y2="${q.y}" stroke="#bbb" stroke-width="1" stroke-dasharray="2 2"/>`:'')+`<circle cx="${q.x}" cy="${q.y}" r="${q.z/2}" fill="#fff" stroke="${q.col}" stroke-width="2.5"/><image href="${logo(q.c)}" x="${q.x-q.z*.4}" y="${q.y-q.z*.4}" width="${q.z*.8}" height="${q.z*.8}"/>`).join('');
+    s+=`<line id="ch" y1="${m.t}" y2="${Hh-m.b}" stroke="#fff" stroke-opacity=".6" visibility="hidden"/><g id="op"></g><g id="lv" pointer-events="none"></g>`;
+    $('chart').innerHTML=`<svg style="height:${Hh}px" viewBox="0 0 ${W} ${Hh}" role="img" tabindex="0" aria-label="גרף נקודות לפי מספר משחק. חצים ימינה ושמאלה עוברים בין המשחקים">${s}</svg>`;
+    $('key').innerHTML=`<span><i></i>הפועל ירושלים, העונה</span>`+cs.map(c=>`<span><i style="border-color:${c.col}"></i>${c.n}</span>`).join('')+(pr.length>1?'<span><i style="border-top-style:dashed"></i>החיזוי שלכם</span>':'')+'<span><i style="border-color:#ff5a5a;border-width:2px;border-top-style:dashed"></i>אחוז היורדות בעבר</span>';
+    geo={X,Y,gx,m,W,Hh,cs,pr,put}; read(Math.min(cur,gx),shown);
+    const v=x=>x==null?'':x<0?L('−'+-x):x;
+    $('gt').innerHTML=`<tr><th>משחק</th><th>העונה</th>${cs.map(c=>`<th>${c.n}</th>`).join('')}<th>${L('0%')}</th><th>${L('50%')}</th><th>${L('100%')}</th></tr>`+H.lines.map(l=>`<tr><td>${l.g}</td><td>${v(me.run[l.g])}</td>${cs.map(c=>`<td>${v(c.run[l.g])}</td>`).join('')}<td>${l.safe}</td><td>${l.mid>=0?l.mid:'–'}</td><td>${l.down>=0?l.down:'–'}</td></tr>`).join('');
+  };
+  const played=me.gs, picked=()=>left.filter(g=>S.pick[id(g)]);
+  const vs=(o,h)=>`${esc(o)} · ${h?'משחק בית':'משחק חוץ'}`;
+  const row=(c,col,n,sub,p)=>`<div>${bd(c,`--c:${col}`)}<span>${n}<small>${sub}</small></span><span class="n">${p==null?'':pts(p)}</span></div>`;
+  const gsub=a=>a?`${vs(a[0],a[1])} · ${C[res(a[2],a[3])]} ${sc(a[2],a[3])}`:'';
+  const nsub=(c,f)=>f?`${vs(f.home===c.c?f.away:f.home,f.home===c.c)} · טרם שוחק${f.date?' · '+L(short(f.date)):''}`:'היריבה עוד לא נקבעה';
+  const read=(g,show=true)=>{cur=g=Math.max(1,Math.min(geo.gx,g));shown=show;const{cs,pr,X,Y,m,W,Hh,put}=geo,h=$('ch');
+    const l=H.lines[g-1],a=played[g-1],i=g-me.p,f=a?null:pr[i]!=null?picked()[i-1]:left[i-1];
+    const opp=a?a[0]:f?(f.home===ME?f.away:f.home):null, home=a?a[1]:f?.home===ME;
+    if(show){const x=X(g);h.setAttribute('x1',x);h.setAttribute('x2',x);h.setAttribute('visibility','visible');
+      const t=opp?opp:'היריבה עוד לא נקבעה', R=x<W/2;
+      $('op').innerHTML=(opp&&LG[opp]?`<circle cx="${x}" cy="20" r="17" fill="#fff"/><image href="${logo(opp)}" x="${x-14}" y="6" width="28" height="28"/>`:'')+[[t,opp?16:25,15,700],...(opp?[[home?'משחק בית':'משחק חוץ',34,14,400]]:[])].map(([q,y,f,w])=>`<text x="${x+(R?23:-23)}" y="${y}" text-anchor="${R?'start':'end'}" font-size="${f}" font-weight="${w}" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke">${esc(q)}</text>`).join('')}
+    if(show){ // relegation-line values beside the moving line, on the side that hides fewer badges
+      const x=X(g),w=104,z=22,t=l?[['0%',l.safe],['50%',l.mid],['100%',l.down]].filter(q=>q[1]>=0).map(([n,v])=>({n,v,y0:Y(v),y:Y(v)})):[];
+      t.forEach((q,i)=>{if(i)q.y=Math.max(q.y,t[i-1].y+z+2)});
+      const over=t.length?Math.max(0,t.at(-1).y+z/2-(Hh-m.b)):0;t.forEach(q=>q.y-=over);
+      const hit=a=>put.filter(b=>b.x+b.z/2>a&&b.x-b.z/2<a+w&&t.some(q=>Math.abs(q.y-b.y)<(z+b.z)/2)).length+(a<m.l-6||a+w>W-m.r+8?99:0);
+      const R=x+12,Lf=x-12-w,ax=hit(R)<=hit(Lf)?R:Lf;
+      $('lv').innerHTML=t.map(q=>`<circle cx="${x}" cy="${q.y0}" r="3.5" fill="#ff5a5a" stroke="#000"/><rect x="${ax}" y="${q.y-z/2}" width="${w}" height="${z}" fill="#000" fill-opacity=".88" stroke="#ff5a5a"/><text x="${ax+7}" y="${q.y+5}" font-weight="700" fill="#fff">${q.n}</text><text x="${ax+w-7}" y="${q.y+5}" text-anchor="end" fill="#fff">\u2067${q.v} נק׳\u2069</text>`).join('')}
+    const sub=a?gsub(a)+` · מחזור ${a[4].round}, ${L(short(a[4].date))}`:f?`${vs(opp,home)} · ${pr[i]!=null?`החיזוי שלכם: ${C[S.pick[id(f)]]}`:'טרם שוחק'} · מחזור ${f.round}${f.date?', '+L(short(f.date)):''}`:'היריבה עוד לא נקבעה';
+    $('read').innerHTML=`<h3>משחק ${g}</h3>`+row(ME,'#fff','הפועל ירושלים',sub,me.run[g]??pr[i])+cs.map(c=>row(c.c,c.col,c.n,c.gs[g-1]?gsub(c.gs[g-1]):nsub(c,c.nx?.[g-1-c.gs.length]),c.run[g])).join('');
+  };
+  const move=e=>{const b=$('chart').getBoundingClientRect();read(Math.round((e.clientX-b.left-geo.m.l)/(geo.W-geo.m.l-geo.m.r)*geo.gx))};
+  $('chart').addEventListener('pointermove',move);$('chart').addEventListener('pointerdown',move);
+  $('chart').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();read(cur+d)}});
+  const setSel=()=>{store.set(S);marks();draw()};
+  document.querySelectorAll('.chips').forEach(e=>e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const k=b.dataset.k,i=S.sel.indexOf(k),free=S.sel.indexOf(null);$('full').textContent='';
+    if(i>=0)S.sel[i]=null;else if(free>=0)S.sel[free]=k;else{$('full').textContent='אפשר להשוות עד ארבע בבת אחת. בטלו אחת מהבחירות כדי להוסיף אחרת.';return}setSel()});
+  $('none').onclick=()=>{S.sel=[null,null,null,null];$('full').textContent='';setSel()};
+  $('ends').onclick=()=>{const o=T.filter(r=>r.c!==ME);S.sel=['c:'+o[0].c,'c:'+o.at(-1).c,null,null];$('full').textContent='';setSel()};
+  $('near').onclick=()=>{const o=T.map((r,i)=>[Math.abs(i-(pos-1)),i,r.c]).filter(x=>x[2]!==ME).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,4);S.sel=o.map(x=>'c:'+x[2]);$('full').textContent='';setSel()};
+  marks();
+  const upd=()=>{store.set(S);drawP();drawN();draw();grill()};
+
+  // barbecue: what has to happen (simulated season + facts.json; the duck's lines are jokes)
+  let grillOn=null;
+  const grill=()=>grillOn&&grillOn();
+  get('facts.json').then(F=>{
+    const LAST=33, rest=Math.max(0,LAST-me.p), next=left.slice(0,4), num=s=>esc(s).replace(/\d+[–:]\d+/g,m=>L(m)), src=x=>`<a class="src" href="${esc(x.url)}" target="_blank" rel="noopener">מקור: ${esc(x.source)}</a>`;
+    const mix=(a,n)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+    const cnt={w:me.gs.filter(g=>g[2]>g[3]).length,d:me.gs.filter(g=>g[2]===g[3]).length,l:me.gs.filter(g=>g[2]<g[3]).length,left:rest}, fill=t=>t.replace(/\{(\w+)\}/g,(m,k)=>cnt[k]??m); // {w} {d} {l} {left} follow results.json
+    const item=x=>`<li><b>${num(x.need||x.title)}</b><p>${num(fill(x.text))}</p>${x.say?`<p class="dl">הברווז: ${esc(fill(x.say))}</p>`:''}${src(x)}${x.song?` <a class="src" href="${esc(x.song)}" target="_blank" rel="noopener">לשיר: תיקו טוב בספוטיפיי</a>`:''}</li>`, hist=F.facts.filter(x=>x.type==='history');
+    const only4=me.gs.some(g=>g[2]>g[3])&&me.gs.every(g=>g[2]<=g[3]||g[2]>=4);
+    // one sign per number of lit coals, 0 to 10
+    const SIGN=['יש גם סלט.','לקחים יופקו.','מישהו ראה את המצית?','בישול איטי. כמו ההתקפה שלנו.','קצת נשרף מלמטה. עוד אכיל.','באמצע הבישול. לא להרים מכסה.','לא להפוך מוקדם מדי.','תמיד אופטימי. מי מביא פחמים?','מריח טוב. תביאו עוד פיתות.','תפתחו שמפניה. לא! חכו לשריקה. שעריים, 1987.','הבישול מוכן. לא נוגעים עד השריקה.'];
+    $('duck').innerHTML=duck();duckSay('רגע, מדליקים פחמים');
+    $('asof').textContent=`הנתונים ברשימה נכונים ל־${short(F.asOf)}.`;
+    const toPlay=x=>(x.id!=='s_all'||rest>0)&&(!x.vs||left.some(g=>g.home===x.vs||g.away===x.vs))&&(!x.dry||me.gs.slice(-x.dry).every(g=>g[2]===0)), today=new Date().toLocaleDateString('sv');
+    // the list is shuffled once, then the button pages through all of it
+    const needs=mix(F.facts.filter(x=>x.need&&toPlay(x)&&(!x.until||x.until>=today)&&(x.id!=='four'||only4)),99), NP=innerWidth<860?4:6;let at=0;
+    const shop=()=>{$('shop').innerHTML=Array.from({length:Math.min(NP,needs.length)},(_,i)=>needs[(at+i)%needs.length]).map(item).join('');at=(at+NP)%needs.length};
+    shop();$('moreS').hidden=needs.length<=NP;$('moreS').onclick=shop;
+    const tales=()=>{$('tales').innerHTML=mix(hist,innerWidth<860?3:6).map(item).join('')}, jokes=()=>{$('jokes').innerHTML=mix(F.jokes.filter(toPlay),4).map(j=>`<li>${num(j.t)}</li>`).join('')};
+    tales();jokes();$('more').onclick=tales;$('moreJ').onclick=jokes;
+    $('sk').innerHTML=next.map(g=>{const o=g.home===ME?g.away:g.home;return`<div><div class="t"><b>${esc(o)}</b><span>${g.home===ME?'משחק בית':'משחק חוץ'}${g.date?' · '+L(short(g.date)):''}</span></div><div class="rod" role="group" aria-label="${esc(o)}">${['w','d','l'].map(k=>`<button data-g="${esc(id(g))}" data-k="${k}">${C[k]}</button>`).join('')}</div></div>`}).join('');
+    $('gs2').hidden=!next.length;
+    $('gclr').hidden=!next.length;$('gclr').onclick=()=>{S.pick={};upd()};
+    $('sk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{g,k}=b.dataset;if(S.pick[g]===k)delete S.pick[g];else S.pick[g]=k;upd()};
+    const start=()=>{const base=simulate(R.games,ded,ME,8000);let to=null;
+      for(const p of Object.keys(base.pts).map(Number).sort((a,b)=>b-a)){const[n,k]=base.pts[p];if(n<40)continue;if(k/n>=.8)to=p;else break}
+      const need=to-me.pt;
+      $('goal').innerHTML=!rest?'העונה הסתיימה.':need<=0?'לפי ההדמיה, הנקודות שכבר נצברו מספיקות כמעט תמיד.':`היעד: ${L(to)} נקודות. ${need===1?'חסרה נקודה אחת':`חסרות ${need}`} ב־${rest} המשחקים שנשארו${need>5?`, למשל ${Math.floor(need/3.6)} ניצחונות ו־${need-3*Math.floor(need/3.6)} תיקו`:''}. עם ${L(to)} נקודות הקבוצה נשארת בערך בארבע מכל חמש הדמיות של המשך העונה.`;
+      grillOn=()=>{const pk=Object.fromEntries(left.map(g=>[id(g),S.pick[id(g)]]).filter(x=>x[1])),n=Object.keys(pk).length,p=n?simulate(R.games,ded,ME,6000,pk).p:base.p;
+        $('sk').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S.pick[b.dataset.g]===b.dataset.k));
+        $('gp').innerHTML=L((p===1||p===0?p*100:Math.max(1,Math.min(99,Math.round(p*100))))+'%');$('gclr').disabled=!n;$('gn').textContent=n?`לפי ${plu(n,'תוצאה אחת שבחרתם','תוצאות שבחרתם')}`:'לפני שהפכתם שיפוד אחד';
+        document.querySelectorAll('.coal').forEach((c,i)=>c.classList.toggle('on',Math.round(p*10)>i));
+        const lit=Math.round(p*10), say=!rest&&p===1?'נשארנו! ספיירים לכל דכפין.':!rest&&p===0?'נתראה בלאומית. המנגל ממשיך.':SIGN[lit];$('gsay').textContent=say;duckSay(say)};
+      grill()};
+    const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();start()}},{rootMargin:'600px'});io.observe($('grill'));
+  }).catch(()=>{$('grill').hidden=true});
+  $('pred').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=id(left[b.dataset.i]);if(S.pick[k]===b.dataset.k)delete S.pick[k];else S.pick[k]=b.dataset.k;upd()};
+  [['allW','w'],['allD','d'],['allL','l'],['clr','']].forEach(([b,k])=>$(b).onclick=()=>{S.pick={};if(k)left.forEach(g=>S.pick[id(g)]=k);upd()});
+  drawP();drawN();let w0=0;const ro=new ResizeObserver(()=>{const w=$('chart').clientWidth;if(w!==w0){w0=w;draw()}});ro.observe($('chart'));
+  // results
+  $('mine').innerHTML=mineG.filter(g=>g.hs!==null).reverse().map(g=>{const[a,b]=by(g,ME),k=res(a,b);return`<li><span>${esc(g.home===ME?g.away:g.home)}<small>מחזור ${g.round} · ${L(short(g.date))} · ${g.home===ME?'משחק בית':'משחק חוץ'}</small></span><span class="tag w${P[k]}">${C[k]} ${sc(a,b)}</span></li>`}).join('');
+  const rounds=[...new Set(G.map(g=>g.round))].sort((a,b)=>a-b), lastR=Math.max(...done.map(g=>g.round),1);
+  $('rnd').innerHTML=rounds.map(r=>`<option value="${r}">מחזור ${r}</option>`).join('');$('rnd').value=lastR;
+  const out=g=>g.hs===null?'טרם שוחק':g.hs===g.as?`תיקו ${sc(g.hs,g.as)}`:`ניצחון ${sc(g.hs,g.as)} ל${esc(g.hs>g.as?g.home:g.away)}`;
+  const drawR=()=>$('all').innerHTML=G.filter(g=>g.round===+$('rnd').value).map(g=>`<li style="grid-template-columns:minmax(0,1fr)"><span>${esc(g.home)} – ${esc(g.away)}<small>${g.date?L(short(g.date)):'המועד טרם נקבע'}${g.hs===null?' · '+hour(g):''}</small><b>${out(g)}</b></span></li>`).join('');
+  $('rnd').onchange=drawR;drawR();
+  addEventListener('claude:export',e=>e.detail.setRows('#all',G.map(g=>({'מחזור':g.round,'תאריך':g.date||'','בית':g.home,'חוץ':g.away,'תוצאה':g.hs===null?'טרם שוחק':g.hs+'–'+g.as}))));
+  // table
+  $('tbl').innerHTML=`<tr><th>#</th><th>קבוצה</th><th>מש׳</th><th>נצ׳</th><th>ת׳</th><th>הפ׳</th><th class="wide">זכות</th><th class="wide">חובה</th><th>הפרש</th><th>נק׳</th></tr>`+T.map((r,i)=>`<tr class="${r.c===ME?'me':''} ${i===N-2?'cut':''}"><td>${i+1}</td><td><div class="tm">${bd(r.c)}<span>${esc(r.c)}${ded[r.c]?` ${sg(-ded[r.c])}`:''}</span></div></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="wide">${r.f}</td><td class="wide">${r.a}</td><td>${sg(r.f-r.a)}</td><td>${r.pt<0?sg(r.pt):r.pt}</td></tr>`).join('');
+  $('ded').innerHTML=(R.deductions.length?'<h3>הורדות נקודות</h3>'+R.deductions.map(d=>`<div>${esc(d.club)}: ${sg(-d.points)}, ${esc(d.reason)}${d.date?`, החל מ־${L(short(d.date))}`:', מתחילת העונה'}</div>`).join(''):'')+(R.notes||[]).map(n=>`<div style="margin-top:8px;color:var(--mute)">${esc(n)}</div>`).join('');
+  $('upd').textContent=long(R.updated);
+}).catch(e=>{console.error(e);$('head').textContent='הנתונים לא נטענו';$('err').hidden=false;$('err').textContent='לא הצלחנו לטעון את קובץ התוצאות. רעננו את העמוד ונסו שוב.'});
+}
+</script>
+</body>
+</html>
