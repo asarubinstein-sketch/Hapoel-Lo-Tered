@@ -62,6 +62,7 @@ select{width:100%;max-width:380px;display:block;margin-top:4px;font-size:16px}
 #read{padding-top:8px}#read h3{margin-bottom:4px}
 #read div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-block:7px;font-size:15px}
 #read small{display:block;color:var(--mute);font-size:14px}#read .n{font-weight:900;white-space:nowrap}
+#read .rk{white-space:nowrap;background:var(--red);color:#fff;font-size:14px;padding:1px 7px;margin-inline-start:6px}
 #read .bd{border:3px solid var(--c);width:34px;height:34px}
 details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:500}
 .dk{display:block;width:100%;height:auto}
@@ -309,7 +310,7 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
   };
   const played=me.gs, picked=()=>left.filter(g=>S.pick[id(g)]);
   const vs=(o,h)=>`${esc(o)} · ${h?'משחק בית':'משחק חוץ'}`;
-  const row=(c,col,n,sub,p)=>`<div>${bd(c,`--c:${col}`)}<span>${n}<small>${sub}</small></span><span class="n">${p==null?'':pts(p)}</span></div>`;
+  const row=(c,col,n,sub,p,g)=>{const k=p==null?null:risk(g,p);return`<div>${bd(c,`--c:${col}`)}<span>${n}${k===null?'':` <span class="rk"><b>${L(k+'%')}</b> ירידה</span>`}<small>${sub}</small></span><span class="n">${p==null?'':pts(p)}</span></div>`};
   const gsub=a=>a?`${vs(a[0],a[1])} · ${C[res(a[2],a[3])]} ${sc(a[2],a[3])}`:'';
   const nsub=(c,f)=>f?`${vs(f.home===c.c?f.away:f.home,f.home===c.c)} · טרם שוחק${f.date?' · '+L(short(f.date)):''}`:'היריבה עוד לא נקבעה';
   const read=(g,show=true)=>{cur=g=Math.max(1,Math.min(geo.gx,g));shown=show;const{cs,pr,X,Y,m,W,Hh,put}=geo,h=$('ch');
@@ -326,7 +327,7 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
       const R=x+12,Lf=x-12-w,ax=hit(R)<=hit(Lf)?R:Lf;
       $('lv').innerHTML=t.map(q=>`<circle cx="${x}" cy="${q.y0}" r="3.5" fill="#ff5a5a" stroke="#000"/><rect x="${ax}" y="${q.y-z/2}" width="${w}" height="${z}" fill="#000" fill-opacity=".88" stroke="#ff5a5a"/><text x="${ax+7}" y="${q.y+5}" font-weight="700" fill="#fff">${q.n}</text><text x="${ax+w-7}" y="${q.y+5}" text-anchor="end" fill="#fff">\u2067${q.v} נק׳\u2069</text>`).join('')}
     const sub=a?gsub(a)+` · מחזור ${a[4].round}, ${L(short(a[4].date))}`:f?`${vs(opp,home)} · ${pr[i]!=null?`החיזוי שלכם: ${C[S.pick[id(f)]]}`:'טרם שוחק'} · מחזור ${f.round}${f.date?', '+L(short(f.date)):''}`:'היריבה עוד לא נקבעה';
-    $('read').innerHTML=`<h3>משחק ${g}</h3>`+row(ME,'#fff','הפועל ירושלים',sub,me.run[g]??pr[i])+cs.map(c=>row(c.c,c.col,c.n,c.gs[g-1]?gsub(c.gs[g-1]):nsub(c,c.nx?.[g-1-c.gs.length]),c.run[g])).join('');
+    $('read').innerHTML=`<h3>משחק ${g}</h3>`+row(ME,'#fff','הפועל ירושלים',sub,me.run[g]??pr[i],g)+cs.map(c=>row(c.c,c.col,c.n,c.gs[g-1]?gsub(c.gs[g-1]):nsub(c,c.nx?.[g-1-c.gs.length]),c.run[g],g)).join('');
   };
   const move=e=>{const b=$('chart').getBoundingClientRect();read(Math.round((e.clientX-b.left-geo.m.l)/(geo.W-geo.m.l-geo.m.r)*geo.gx))};
   $('chart').addEventListener('pointermove',move);$('chart').addEventListener('pointerdown',move);
