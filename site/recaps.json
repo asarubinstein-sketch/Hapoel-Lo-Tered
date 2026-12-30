@@ -1,0 +1,21 @@
+{
+"about": "קישור לתקציר הווידאו של כל משחק של הפועל. רק קישור שנבדק, בלי ניחושים.",
+"games": [
+{"date": "2026-08-23", "home": "הפועל ירושלים", "away": "מכבי תל אביב", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1931405/"},
+{"date": "2026-08-29", "home": "הפועל פתח תקווה", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1935759/"},
+{"date": "2026-09-05", "home": "הפועל ירושלים", "away": "עירוני קריית שמונה", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1941540/"},
+{"date": "2026-09-15", "home": "עירוני טבריה", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1949724/"},
+{"date": "2026-09-19", "home": "מכבי פתח תקווה", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1952815/"},
+{"date": "2026-10-12", "home": "הפועל ירושלים", "away": "מכבי חיפה", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1970160/"},
+{"date": "2026-10-18", "home": "הפועל באר שבע", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1975427/"},
+{"date": "2026-10-24", "home": "הפועל ירושלים", "away": "הפועל תל אביב", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1980273/"},
+{"date": "2026-10-31", "home": "מכבי נתניה", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1985827/"},
+{"date": "2026-11-07", "home": "הפועל ירושלים", "away": "בני סכנין", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/1991564/"},
+{"date": "2026-11-28", "home": "בית״ר ירושלים", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/2008761/"},
+{"date": "2026-12-01", "home": "הפועל ירושלים", "away": "הפועל חיפה", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/2011725/"},
+{"date": "2026-12-05", "home": "הפועל רמת גן", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/2015049/"},
+{"date": "2026-12-12", "home": "מכבי תל אביב", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/2020909/"},
+{"date": "2026-12-18", "home": "הפועל ירושלים", "away": "הפועל פתח תקווה", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/2025834/"},
+{"date": "2026-12-29", "home": "עירוני קריית שמונה", "away": "הפועל ירושלים", "url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/video/2034672/"}
+]
+}
