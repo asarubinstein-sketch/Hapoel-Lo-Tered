@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Find the video recap of each finished Hapoel Jerusalem game on Sport1 and add it to recaps.json.
+Usage: recaps.py results.json cup.json recaps.json   Links already in the file are kept. Exit 0 = fine, 2 = Sport1 search failed (nothing saved)."""
+import datetime, html, json, re, subprocess, sys, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+ME = 'הפועל ירושלים'; API = 'https://sport1.maariv.co.il/wp-json/wp/v2/'
+UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36'
+def get(path, **q): return json.loads(subprocess.run(['curl','-sSfL','-m','40','--retry','2','-A',UA,API+path+'?'+urllib.parse.urlencode(q)],check=True,capture_output=True).stdout)
+def norm(s): return ' '.join(re.sub(r'[״"“”\'׳’]','',html.unescape(s)).replace('קריית','קרית').replace('תקווה','תקוה').replace('–',' – ').split())
+R, C = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])); OUT = sys.argv[3]
+try: old = json.load(open(OUT))
+except FileNotFoundError: old = {'games': []}
+games = [g for g in R['games']]+[t for r in C['rounds'] for t in r['ties']]
+games = [g for g in games if ME in (g['home'],g['away']) and g['hs'] is not None and g['date']]
+key = lambda g: (g['date'],g['home'],g['away'])
+have = {key(x):x for x in old['games']}
+def short(c):  # the club as Sport1 may write it: "עירוני קרית שמונה" also matches a title with only "קרית שמונה"
+    n = norm(c); return n.split(' ',1)[1] if n.startswith('עירוני ') else n
+def find(g):
+    opp = g['away'] if g['home']==ME else g['home']; seen = set()
+    for q in dict.fromkeys(('תקציר '+ME+' '+short(opp), 'תקציר '+ME+' '+opp.replace('״','"'), ME+' '+short(opp))):
+        good = []
+        for x in get('search', search=q, per_page=50, subtype='video'):
+            if x['id'] in seen or 'basketball' in x['url']: continue
+            seen.add(x['id']); t = norm(x['title'])  # Sport1 sometimes names the away club first, so either order is fine
+            if 'תקציר' not in ' '.join(t.split()[:2]) or 'מחצית' in t or short(g['home']) not in t or short(g['away']) not in t: continue
+            s = re.search(r'(\d+):(\d+)', t)
+            if not s or sorted(map(int,s.groups()))!=sorted((g['hs'],g['as'])): continue
+            # the upload date tells this season's game from an older one with the same score
+            d = datetime.date.fromisoformat(get(f"vod/{x['id']}", _fields='date')['date'][:10])
+            if 0 <= (d-datetime.date.fromisoformat(g['date'])).days <= 4: good.append((x['id'],x['url'],html.unescape(x['title'])))
+        if good: return min(good)
+todo = [g for g in games if key(g) not in have]
+try:
+    with ThreadPoolExecutor(6) as ex: found = list(ex.map(find, todo))
+except Exception as e: print('Sport1 search failed, nothing saved:', getattr(e,'stderr',None) or e); sys.exit(2)
+for g,f in zip(todo,found):
+    print(('found  ' if f else 'MISSING'), g['date'], g['home'], g['hs'], '-', g['as'], g['away'], '|', f'{f[2]} {f[1]}' if f else '')
+    if f: have[key(g)] = {'date':g['date'],'home':g['home'],'away':g['away'],'url':f[1]}
+rows = sorted(have.values(), key=lambda x:x['date'])
+open(OUT,'w').write('{\n"about": "קישור לתקציר הווידאו של כל משחק של הפועל. רק קישור שנבדק, בלי ניחושים.",\n"games": [\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in rows)+'\n]\n}\n')
+print(f'{len(rows)} of {len(games)} finished games have a recap; {sum(map(bool,found))} new.')

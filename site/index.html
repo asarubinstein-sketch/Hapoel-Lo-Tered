@@ -44,6 +44,10 @@ dl{margin:0}
 .next .w{display:grid;gap:4px;padding-block:18px}
 .next strong{font-size:clamp(24px,6.4vw,38px);font-weight:900;line-height:1.15}
 @media(min-width:760px){.next .w{grid-template-columns:auto 1fr auto;align-items:center;gap:24px}}
+.vid{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 11px;background:#1d1d1d;border:1px solid #6b6b6b;color:#fff;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}.vid:before{content:"";flex:none;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
+.next #last{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:0}.next #last[hidden]{display:none}#last .vid{background:var(--red);border-color:var(--red);font-size:17px;padding-inline:16px}#last>span{font-size:15px;color:#ddd}
+.res li.v{grid-template-columns:minmax(0,1fr) auto auto}.mid .vid{margin-top:6px;font-size:14px;padding-inline:8px}.path .vid{grid-column:1/-1;justify-self:start;margin-top:8px}
+@media(max-width:359px){.res li.v{grid-template-columns:minmax(0,1fr) auto}.res li.v>span:first-child{grid-row:1/3}.res li.v .vid,.res li.v .tag{justify-self:stretch}}
 .alt{background:#0d0d0d}
 label{display:block;font-size:14px;color:var(--mute);margin-top:18px}
 select,button{font:inherit;color:var(--ink);background:#1d1d1d;border:1px solid #6b6b6b;min-height:44px;padding:8px 12px;cursor:pointer}
@@ -154,7 +158,7 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
   <div><h1 id="head">טוענים את העונה…</h1><p id="sub"></p></div>
   <dl class="facts" id="facts"></dl>
 </div>
-<div class="next"><div class="w" id="next"></div></div>
+<div class="next"><div class="w" id="next"></div><div class="w" id="last" hidden></div></div>
 
 <section id="graph"><div class="w">
   <h2>משחק אחר משחק</h2>
@@ -225,6 +229,7 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
     <li>שתי קבוצות ירדו בכל אחת מהעונות האלה, ו״המרחק מהקו״ מניח שגם העונה יורדות שתיים.</li>
     <li>״אחוז הירידה כרגע״ הוא הערכה סטטיסטית: איזה חלק מהקבוצות עם מספר נקודות כזה באותו שלב ירדו בעבר. הוא לא מתחשב ביריבות שנשארו, בסגל או במצב שאר הקבוצות העונה.</li>
     <li>״סיכוי להישאר״ בברווזיה שונה מ״אחוז הירידה״ שמעל הגרף. הוא מגיע מאלפי הדמיות של המשך העונה, לפי השערים של כל קבוצה, המשחקים שנשארו ומצב הטבלה. בבדיקה על עשר העונות הקודמות הוא היה מדויק בערך כמו אחוז הירידה.</li>
+    <li>כפתור ״תקציר״ פותח את תקציר הווידאו באתר ספורט 1. הוא מופיע במשחקים של הפועל אחרי שהתקציר עולה לשם והקישור נבדק, בדרך כלל בעדכון הקרוב של העמוד.</li>
     <li>גביע המדינה: התוצאות והמועדים מגיעים מערוץ הספורט, ONE ווואלה, ומתעדכנים בנפרד מטבלת הליגה. מספר בסוגריים הוא תוצאת דו־קרב פנדלים.</li>
     <li>הסיפורים וה״נתונים״ בברווזיה אמיתיים ומקושרים למקור. מה שהברווז אומר ודורש הוא בדיחה.</li>
     <li>עשר עונות הן מדגם קטן. הקווים מתארים מה קרה בעבר ואינם תחזית.</li>
@@ -252,7 +257,12 @@ const P={w:3,d:1,l:0};
 const store={get(){try{return JSON.parse(localStorage.getItem('hj2627'))||{}}catch{return{}}},set(v){try{localStorage.setItem('hj2627',JSON.stringify(v))}catch{}}};
 const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 
-Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
+Promise.all([get('results.json'),get('history.json'),get('recaps.json').catch(()=>({games:[]}))]).then(([R,H,V])=>{
+  // video recaps: recaps.json holds one checked link per finished Hapoel game; a game with no link simply has no button
+  const VK=g=>g.date+'|'+g.home+'|'+g.away, VU=new Map((V.games||[]).filter(v=>/^https:\/\//.test(v.url)).map(v=>[VK(v),v]));
+  const vid=(g,t='תקציר')=>{const v=VU.get(VK(g));return v?`<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="תקציר וידאו: ${esc(g.home)} – ${esc(g.away)}, נפתח באתר ספורט 1">${t}</a>`:''};
+  const lv=[...VU.values()].sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+  if(lv){$('last').innerHTML=vid(lv,'לתקציר האחרון')+`<span>${esc(lv.home)} – ${esc(lv.away)}, ${L(short(lv.date))}</span>`;$('last').hidden=false}
   const G=R.games.slice().sort((a,b)=>(a.date||'9').localeCompare(b.date||'9')||(a.time||'99').localeCompare(b.time||'99')||a.round-b.round);
   const done=G.filter(g=>g.hs!==null), clubs=[...new Set(G.flatMap(g=>[g.home,g.away]))];
   const ded={}; R.deductions.forEach(d=>ded[d.club]=(ded[d.club]||0)+d.points);
@@ -436,7 +446,7 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
     const score=t=>{const[a,b]=by(t,ME),p=t.pens;return a===b&&p?`${sc(a,b)}, ${sc(...p)} בפנדלים`:sc(a,b)};
     $('cupP').innerHTML=champ?'הגביע שלנו!':out>=0?`הפועל הודחה ב${esc(Q[out].the)}.`:`הפועל ב${esc(Q[cur].the)}, ${need===1?'ניצחון אחד':`${['','','שני','שלושה','ארבעה','חמישה'][need]} ניצחונות`} מהגביע, שבו זכתה פעם אחת, ב־1973.`;
     $('path').innerHTML=Q.map((r,i)=>{const t=my[i],w=t&&win(t);
-      return`<li class="${w?'done':i===cur&&out<0?'cur':'wait'}"><small>${esc(r.name)} · ${t&&!w?when(t):t?L(short(t.date)):dt(r)}</small><b>${w?`${w===ME?'ניצחון':'הפסד'} ${score(t)}<br><small>${t.home===ME?'בבית':'בחוץ'} מול ${esc(opp(t))}</small>`:t?`${esc(t.home)} – ${esc(t.away)}`:out>=0?'–':i===cur?'היריבה תוגרל':'אם נעלה'}</b>${t?bd(opp(t)):''}</li>`}).join('');
+      return`<li class="${w?'done':i===cur&&out<0?'cur':'wait'}"><small>${esc(r.name)} · ${t&&!w?when(t):t?L(short(t.date)):dt(r)}</small><b>${w?`${w===ME?'ניצחון':'הפסד'} ${score(t)}<br><small>${t.home===ME?'בבית':'בחוץ'} מול ${esc(opp(t))}</small>`:t?`${esc(t.home)} – ${esc(t.away)}`:out>=0?'–':i===cur?'היריבה תוגרל':'אם נעלה'}</b>${t?bd(opp(t))+vid(t):''}</li>`}).join('');
     const side=(t,h)=>{const n=h?t.home:t.away,g=h?t.hs:t.as,w=win(t);return`<div class="sd ${w===n?'win':w?'':'up'}">${bd(n)||'<span class="no"></span>'}<span>${esc(n)}</span><b>${g===null?'':g}${t.pens?` <span class="pn">(${t.pens[h?0:1]})</span>`:''}</b></div>`};
     const box=t=>{const n=[t.hs===null?`${L(short(t.date))}${t.time?' · '+L(t.time):''}`:'',t.pens?'הוכרע בפנדלים':'',t.note?esc(t.note):''].filter(Boolean).join(' · ')+(t.venue?`<span class="vn">אצטדיון ${esc(t.venue)}</span>`:'');return`<div class="tie"><div class="bx ${mine(t)?'me':''}">${side(t,1)}${side(t,0)}${n?`<div class="nt">${n}</div>`:''}</div></div>`};
     $('bk').innerHTML=Q.map((r,i)=>`<div class="col ${r.link?'lk':''} ${i&&Q[i-1].link?'fr':''}" data-i="${i}"><h4>${esc(r.name)}<small>${dt(r)}</small></h4>${Array.from({length:r.n},(_,k)=>r.ties[k]?box(r.ties[k]):'<div class="tie"><div class="tbd">ייקבע בהגרלה</div></div>').join('')}</div>`).join('');
@@ -452,11 +462,11 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
       $('cupH').innerHTML=`<h3 style="margin-top:30px">כמה פעמים כבר היינו ${inSt}?</h3><div class="two"><div class="ch ours"><h4>המועדון של היום</h4><small>הוקם כהפועל קטמון ב־2007, ונקרא הפועל ירושלים מאז 2020</small><div class="big"><b>${cnt}</b><span>${cnt===1?'פעם ראשונה, העונה':'פעמים, כולל העונה'}</span></div><ul>${past.map(x=>li(L(x[0])+(x===past[0]?' · הפעם האחרונה לפני העונה':''),x[2].replace(/\d–\d/,m=>L(m)))).join('')}${past.length&&cur===1&&out<0?li('אם נעלה','זה יהיה רבע הגמר הראשון של המועדון של היום'):''}</ul></div><div class="ch"><h4>הפועל ירושלים המקורית</h4><small>המועדון הוותיק, שפעל עד 2019</small><div class="big"><b>${o.length}</b><span>עונות שבהן הגיעה לשלב הזה או רחוק ממנו</span></div><ul>${li('הפעם האחרונה',L(o.at(-1))+(o.at(-1)==='2016/17'?', הפסד בפנדלים להפועל רמת גן':''))}${far?li('הפעם האחרונה שעברה את השלב הזה',L(far)+(far==='1997/98'?', עד ההפסד בגמר למכבי חיפה':'')):''}${li('גמרים',`${L('1943')}, ${L('1972')}, ${L('1973')} (זכייה), ${L('1998')}`)}</ul></div></div>${my[cur]&&opp(my[cur])==='מכבי חיפה'&&cur===1&&my[cur].hs===null?`<p style="margin-top:16px">מכבי חיפה כבר עצרה אותנו בגביע: בגמר ${L('1998')}, בשמינית הגמר ב־${L('2004')} וב־${L('2011')}, ובסיבוב ח׳ בדצמבר ${L('2021')}. הגיע הזמן להחזיר.</p>`:''}<p class="src" style="margin-top:14px">שני המועדונים נספרים בנפרד. ההיסטוריה של המועדון הוותיק היא לפי <a class="src" href="https://en.wikipedia.org/wiki/List_of_Hapoel_Jerusalem_F.C._seasons" target="_blank" rel="noopener">ויקיפדיה</a>, ותיעוד העונות הראשונות חלקי. מאז ${L('2000/01')}: <a class="src" href="https://sports.walla.co.il/league/2923?r=1" target="_blank" rel="noopener">וואלה</a>.</p>`}
   }).catch(e=>{console.error(e);$('cup').hidden=true;document.querySelector('nav a[href="#cup"]').hidden=true});
   // results
-  $('mine').innerHTML=mineG.filter(g=>g.hs!==null).reverse().map(g=>{const[a,b]=by(g,ME),k=res(a,b);return`<li><span>${esc(g.home===ME?g.away:g.home)}<small>מחזור ${g.round} · ${L(short(g.date))} · ${g.home===ME?'משחק בית':'משחק חוץ'}</small></span><span class="tag w${P[k]}">${C[k]} ${sc(a,b)}</span></li>`}).join('');
+  $('mine').innerHTML=mineG.filter(g=>g.hs!==null).reverse().map(g=>{const[a,b]=by(g,ME),k=res(a,b),v=vid(g);return`<li${v?' class="v"':''}><span>${esc(g.home===ME?g.away:g.home)}<small>מחזור ${g.round} · ${L(short(g.date))} · ${g.home===ME?'משחק בית':'משחק חוץ'}</small></span><span class="tag w${P[k]}">${C[k]} ${sc(a,b)}</span>${v}</li>`}).join('');
   const rounds=[...new Set(G.map(g=>g.round))].sort((a,b)=>a-b), lastR=Math.max(...done.map(g=>g.round),1);
   const dial=$('rnd');let cr=0;dial.innerHTML=rounds.map(r=>`<span>${r}</span>`).join('');dial.setAttribute('aria-valuemin',rounds[0]);dial.setAttribute('aria-valuemax',rounds.at(-1));
   const side=(g,k)=>{const c=k==='h'?g.home:g.away,n=k==='h'?g.hs-g.as:g.as-g.hs;return`<span class="rs ${k}${g.hs!==null&&n>0?' win':''}"><img src="${logo(c)}" alt=""><span><b>${esc(c)}</b><small>${k==='h'?'בית':'חוץ'}</small>${(g.reds||[]).filter(r=>r[0]===k).map(r=>`<small class="rc"><i role="img" aria-label="כרטיס אדום"></i>${esc(r[2])} ${L(r[1]+"'")}</small>`).join('')}</span></span>`};
-  const drawR=()=>{const l=G.filter(g=>g.round===cr);$('all').innerHTML=l.map(g=>`<li>${side(g,'h')}<span class="mid">${g.hs===null?`<b class="no">${g.time?L(g.time):'–'}</b>`:`<b><span>${g.hs}</span><span>–</span><span>${g.as}</span></b>`}<small>${g.date?L(short(g.date)):'המועד טרם נקבע'}</small>${g.hs===null?'<small>טרם שוחק</small>':''}</span>${side(g,'a')}</li>`).join('')+(l.some(g=>g.hs!==null&&!g.reds)?'<li class="rn">כרטיסים אדומים עוד לא נבדקו בכל המשחקים במחזור הזה.</li>':'')};
+  const drawR=()=>{const l=G.filter(g=>g.round===cr);$('all').innerHTML=l.map(g=>`<li>${side(g,'h')}<span class="mid">${g.hs===null?`<b class="no">${g.time?L(g.time):'–'}</b>`:`<b><span>${g.hs}</span><span>–</span><span>${g.as}</span></b>`}<small>${g.date?L(short(g.date)):'המועד טרם נקבע'}</small>${g.hs===null?'<small>טרם שוחק</small>':vid(g)}</span>${side(g,'a')}</li>`).join('')+(l.some(g=>g.hs!==null&&!g.reds)?'<li class="rn">כרטיסים אדומים עוד לא נבדקו בכל המשחקים במחזור הזה.</li>':'')};
   // round dial: a sideways scroller; the number resting in the middle is the round shown
   const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2}, tick=[...dial.children];
   const setR=i=>{if(rounds[i]===cr)return;cr=rounds[i];tick.forEach((t,j)=>t.classList.toggle('on',j===i));dial.setAttribute('aria-valuenow',cr);dial.setAttribute('aria-valuetext','מחזור '+cr);drawR()};
