@@ -27,7 +27,9 @@ section>.w>p{color:var(--mute);max-width:62ch;margin-top:8px}
 .top b{font-weight:900;font-size:16px}.top span{color:var(--mute)}
 nav{background:var(--red);position:sticky;top:0;z-index:5}
 nav .w{display:flex;justify-content:space-between;max-width:620px}
-nav a{padding:10px 4px;min-height:44px;font-weight:700;text-decoration:none;font-size:15px}
+nav a{padding:10px 8px;min-height:44px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
+nav a[aria-current]{background:#7a0404}
+@media(max-width:359px){nav .w{padding-inline:4px}nav a{padding-inline:5px;font-size:14px}}
 .ban{background:var(--red);border-block:4px solid #000}
 .ban img{display:block;width:min(74vw,440px);height:auto;margin:auto;padding-block:18px}
 footer img{display:block;background:var(--red);width:150px;height:auto;padding:12px;margin-bottom:14px}
@@ -436,6 +438,11 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
   $('upd').textContent=long(R.updated);
 }).catch(e=>{console.error(e);$('head').textContent='הנתונים לא נטענו';$('err').hidden=false;$('err').textContent='לא הצלחנו לטעון את קובץ התוצאות. רעננו את העמוד ונסו שוב.'});
 }
+// menu: mark the link of the section on screen; a section with no link of its own belongs to the one above it, except "about"
+{const A=[...document.querySelectorAll('nav a')],Z=[...document.querySelectorAll('main section')];let q=0;
+const spy=()=>{q=0;let k=null;for(const s of Z)if(!s.hidden&&s.getBoundingClientRect().top<=Math.max(60,innerHeight*.3))k=s.id==='about'?null:A.find(a=>a.hash==='#'+s.id)||k;
+  A.forEach(a=>a===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const ask=()=>{if(!q)q=requestAnimationFrame(spy)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);new ResizeObserver(ask).observe(document.body)}
 </script>
 </body>
 </html>
