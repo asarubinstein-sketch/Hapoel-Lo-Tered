@@ -55,6 +55,7 @@ select{width:100%;max-width:380px;display:block;margin-top:4px;font-size:16px}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}
 .key span{display:flex;align-items:center;gap:7px}.key i{width:24px;height:0;border-top:4px solid #fff}
 #chart{direction:ltr;margin-top:10px;touch-action:pan-y}
+#cur{margin-top:12px}
 #chart svg{display:block;width:100%;height:clamp(320px,56vw,480px);font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 @media(max-width:699px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px 8px}.chips button{flex:none}}
@@ -64,6 +65,7 @@ select{width:100%;max-width:380px;display:block;margin-top:4px;font-size:16px}
 #read{padding-top:8px}#read h3{margin-bottom:4px}
 #read div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-block:7px;font-size:15px}
 #read small{display:block;color:var(--mute);font-size:14px}#read .n{font-weight:900;white-space:nowrap}
+#read .rk{white-space:nowrap;background:var(--red);color:#fff;font-size:14px;padding:1px 7px;margin-inline-start:6px}
 #read .bd{border:3px solid var(--c);width:34px;height:34px}
 details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:500}
 .dk{display:block;width:100%;height:auto}
@@ -75,6 +77,21 @@ details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:44px
 .sk{display:grid;gap:18px;margin-top:18px}.sk .t{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.sk .t span{color:var(--mute);font-size:14px;white-space:nowrap}
 .rod{position:relative;display:flex;gap:8px;padding-inline:26px 44px}.rod:before{content:"";position:absolute;inset-inline:0;top:50%;height:5px;margin-top:-2px;background:#c9c9c9}
 .rod button{position:relative;flex:1;border:3px solid #000;background:#3a3a3a;color:#fff;font-weight:700;padding-inline:4px}.rod button:first-child{background:#5a3323}.rod button[aria-pressed=true]{background:#fff;color:#000}
+.goal{color:var(--mute);max-width:62ch;margin-top:18px}
+@media(max-width:859px){#grill{padding-top:14px}#grill h2{font-size:22px}.gs{gap:8px;margin-top:8px}.dk{height:clamp(215px,calc(100svh - 384px),min(97vw,430px))}
+.heat{gap:10px;padding-top:4px}.heat>b{font-size:42px}.heat h3{font-size:16px;line-height:1.2}.heat .src{display:block;line-height:1.3}
+.sk{gap:6px;margin-top:6px}.sk>div{display:grid;grid-template-columns:122px minmax(0,1fr);gap:8px;align-items:center}.sk .t{display:block;margin:0;font-size:14px;line-height:1.2}.sk .t b,.sk .t span{display:block}.sk .t span{font-size:12.5px}
+.rod{gap:5px;padding-inline:8px 14px}.rod button{padding-block:4px;font-size:15px}}
+.dialw{position:relative;margin-top:12px;background:#1d1d1d;border-block:3px solid var(--red)}
+.dialw:before{content:"מחזור";position:absolute;top:6px;inset-inline:0;text-align:center;font-size:13px;color:#fff;z-index:1;pointer-events:none}
+.dialw:after{content:"";position:absolute;inset-block:0;left:50%;width:72px;margin-left:-36px;background:var(--red)}
+.dial{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - 32px);touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000);mask-image:linear-gradient(90deg,#0000,#000 28%,#000 72%,#0000)}.dial::-webkit-scrollbar{display:none}
+.dial span{flex:0 0 64px;scroll-snap-align:center;text-align:center;padding:26px 0 8px;font-size:22px;font-weight:700;line-height:38px;color:#b9b9b9;cursor:pointer}.dial .on{color:#fff;font-size:36px;font-weight:900}
+#all li{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start}#all .rn{display:block;color:var(--mute);font-size:14px}
+.rs{display:flex;gap:8px;align-items:flex-start;min-width:0}.rs.h{text-align:left;justify-content:space-between}.rs.a{flex-direction:row-reverse;text-align:right;justify-content:space-between}.rs img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex:none}.rs>span{min-width:0}
+.rs b{font-weight:400;line-height:1.25;display:block}.rs.win b{font-weight:900}#all small{display:block}.rc i{display:inline-block;width:9px;height:13px;background:var(--red);border:1px solid #fff;margin-inline-end:5px;vertical-align:-2px}#all .rc{color:#fff}
+.mid{text-align:center;min-width:64px}.mid b{display:flex;justify-content:center;gap:5px;font-size:20px;line-height:1.25;font-weight:900}.mid .no{font-size:16px;font-weight:400}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.hd button{flex:none;font-size:15px}
 .shop{list-style:none;padding:0;margin-top:14px}.shop li{border-top:1px solid var(--line);padding:12px 0}.shop b{display:block;font-size:19px}.shop p{color:#ddd;font-size:16px}.src{font-size:13px;color:var(--mute)}
 .fire{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:36px}@media(min-width:860px){.fire{grid-template-columns:1fr 1fr}.gs{grid-template-columns:400px minmax(0,1fr);gap:56px;align-items:center}}
 .shop .dl{color:#7db4ff;font-weight:700}.joke{background:#2f86ff;color:#000;padding:16px;margin-top:24px;font-weight:500}.joke ul{padding-inline-start:20px;margin-top:6px}.joke li+li{margin-top:6px}
@@ -149,6 +166,7 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
   <p id="full" role="status" style="font-size:14px"></p>
   <div class="now" id="now" aria-live="polite"></div>
   <div class="key" id="key"></div>
+  <button id="cur">למחזור הנוכחי</button>
   <div id="chart"></div>
   <div id="cmpT"></div>
   <div id="read" aria-live="polite"></div>
@@ -166,17 +184,16 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
 
 <section id="grill"><div class="w">
   <h2>מה צריך על האש כדי להישאר</h2>
-  <p id="goal"></p>
   <div class="gs"><div class="cook"><div id="duck"></div><div id="gsay" class="vh" aria-live="polite"></div></div>
-  <div><div class="heat"><b id="gp">…</b><div aria-live="polite"><h3>סיכוי להישאר בליגת העל</h3><span class="src" id="gn"></span></div></div><div class="sk" id="sk"></div><button id="gclr" style="margin-top:18px" disabled>איפוס המנגל</button><p class="src" id="gs2" style="margin-top:14px">הבחירות כאן ובחלק ״מה יקרה מכאן״ משותפות, והאיפוס מנקה את כולן.</p></div></div>
-  <div class="fire"><div><h3>רשימת הקניות</h3><p class="src" id="asof"></p><ul class="shop" id="shop" aria-live="polite"></ul><button id="moreS">עוד פריטים</button><div class="joke"><h3>ומה שהברווז דורש</h3><ul id="jokes"></ul><button id="moreJ" style="margin-top:12px">עוד דרישות</button></div></div>
-  <div><h3>סיפורים ליד האש</h3><ul class="shop" id="tales" aria-live="polite"></ul><button id="more">עוד סיפורים</button></div></div>
+  <div><div class="heat"><b id="gp">…</b><div aria-live="polite"><h3>סיכוי להישאר בליגת העל</h3><span class="src" id="gn"></span></div></div><div class="sk" id="sk"></div><p id="goal" class="goal"></p><button id="gclr" style="margin-top:18px" disabled>איפוס המנגל</button><p class="src" id="gs2" style="margin-top:14px">הבחירות כאן ובחלק ״מה יקרה מכאן״ משותפות, והאיפוס מנקה את כולן.</p></div></div>
+  <div class="fire"><div><div class="hd"><h3>רשימת הקניות</h3><button id="moreS">עוד פריטים</button></div><p class="src" id="asof"></p><ul class="shop" id="shop" aria-live="polite"></ul><div class="joke"><div class="hd"><h3>ומה שהברווז דורש</h3><button id="moreJ">עוד דרישות</button></div><ul id="jokes"></ul></div></div>
+  <div><div class="hd"><h3>סיפורים ליד האש</h3><button id="more">עוד סיפורים</button></div><ul class="shop" id="tales" aria-live="polite"></ul></div></div>
 </div></section>
 
 <section id="results" class="alt"><div class="w">
   <h2>כל התוצאות</h2>
   <div class="two"><div><h3>הפועל ירושלים</h3><ul class="res" id="mine"></ul></div>
-  <div><h3>כל הליגה</h3><label for="rnd">מחזור</label><select id="rnd"></select><ul class="res" id="all"></ul></div></div>
+  <div><h3>כל הליגה</h3><div class="dialw"><div class="dial" id="rnd" role="slider" tabindex="0" aria-label="מחזור"></div></div><ul class="res" id="all"></ul></div></div>
 </div></section>
 
 <section id="table" class="alt" style="padding-top:0"><div class="w">
@@ -201,6 +218,7 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
   <p>עדכון אחרון: <b id="upd" style="color:#fff"></b></p>
   <ul class="lims">
     <li>התוצאות והמועדים מגיעים מאתר KOP. הטבלה מחושבת מהם מחדש ונשמרת רק אם היא זהה לטבלה של ערוץ הספורט. העדכון נעשה פעמיים בשבוע, כך שמשחק שהסתיים היום עשוי להופיע רק בעדכון הבא.</li>
+    <li>הכרטיסים האדומים מגיעים מדיווחי המשחקים של וואלה ספורט ונשמרים רק אם הם מתאימים לטבלת האדומים העונתית שם. מופיעים שחקנים בלבד, בלי מאמנים ואנשי צוות.</li>
     <li>מועדים של משחקים רחוקים עוד עשויים לזוז. כשהשעה לא נקבעה כתוב ״השעה טרם נקבעה״.</li>
     <li>הורדת נקודות מופיעה בגרף מהמועד שבו נכנסה לתוקף: אצל עירוני טבריה 6 נקודות מתחילת העונה, ועוד 3 מ־<bdi>22.11.26</bdi>. לכן הקו שלה מתחיל מתחת לאפס. בעונות העבר ההורדה מחושבת מתחילת העונה.</li>
     <li>קווי הירידה מחושבים מתוצאות העבר באתר מנהלת הליגות. הורדות נקודות מהעבר נכללו רק כשנמצא להן אישור: הפועל ת״א (<bdi>2016/17</bdi>), הפועל עכו (<bdi>2017/18</bdi>) ועירוני טבריה (<bdi>2025/26</bdi>). ייתכנו הורדות נוספות שלא נכללו.</li>
@@ -215,7 +233,7 @@ footer{border-top:4px solid var(--red);padding-block:22px 40px;font-size:14px;co
 </main>
 <footer><div class="w"><img src="logos/lo-tered.png" alt="" width="920" height="644">עמוד אוהדים פרטי ולא רשמי. אין לו קשר למועדון, לעמותה או למנהלת הליגות. <a href="#about">על הנתונים והמקורות</a></div></footer>
 
-<script src="duck.js?v=3"></script><script src="engine.js"></script>
+<script src="duck.js?v=4"></script><script src="engine.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), ME='הפועל ירושלים', C={w:'ניצחון',d:'תיקו',l:'הפסד'};
@@ -333,7 +351,7 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
   };
   const played=me.gs, picked=()=>left.filter(g=>S.pick[id(g)]);
   const vs=(o,h)=>`${esc(o)} · ${h?'משחק בית':'משחק חוץ'}`;
-  const row=(c,col,n,sub,p)=>`<div>${bd(c,`--c:${col}`)}<span>${n}<small>${sub}</small></span><span class="n">${p==null?'':pts(p)}</span></div>`;
+  const row=(c,col,n,sub,p,g)=>{const k=p==null?null:risk(g,p);return`<div>${bd(c,`--c:${col}`)}<span>${n}${k===null?'':` <span class="rk"><b>${L(k+'%')}</b> ירידה</span>`}<small>${sub}</small></span><span class="n">${p==null?'':pts(p)}</span></div>`};
   const gsub=a=>a?`${vs(a[0],a[1])} · ${C[res(a[2],a[3])]} ${sc(a[2],a[3])}`:'';
   const nsub=(c,f)=>f?`${vs(f.home===c.c?f.away:f.home,f.home===c.c)} · טרם שוחק${f.date?' · '+L(short(f.date)):''}`:'היריבה עוד לא נקבעה';
   const read=(g,show=true)=>{cur=g=Math.max(1,Math.min(geo.gx,g));shown=show;const{cs,pr,X,Y,m,W,Hh,put}=geo,h=$('ch');
@@ -350,9 +368,10 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
       const R=x+12,Lf=x-12-w,ax=hit(R)<=hit(Lf)?R:Lf;
       $('lv').innerHTML=t.map(q=>`<circle cx="${x}" cy="${q.y0}" r="3.5" fill="#ff5a5a" stroke="#000"/><rect x="${ax}" y="${q.y-z/2}" width="${w}" height="${z}" fill="#000" fill-opacity=".88" stroke="#ff5a5a"/><text x="${ax+7}" y="${q.y+5}" font-weight="700" fill="#fff">${q.n}</text><text x="${ax+w-7}" y="${q.y+5}" text-anchor="end" fill="#fff">\u2067${q.v} נק׳\u2069</text>`).join('')}
     const sub=a?gsub(a)+` · מחזור ${a[4].round}, ${L(short(a[4].date))}`:f?`${vs(opp,home)} · ${pr[i]!=null?`החיזוי שלכם: ${C[S.pick[id(f)]]}`:'טרם שוחק'} · מחזור ${f.round}${f.date?', '+L(short(f.date)):''}`:'היריבה עוד לא נקבעה';
-    $('read').innerHTML=`<h3>משחק ${g}</h3>`+row(ME,'#fff','הפועל ירושלים',sub,me.run[g]??pr[i])+cs.map(c=>row(c.c,c.col,c.n,c.gs[g-1]?gsub(c.gs[g-1]):nsub(c,c.nx?.[g-1-c.gs.length]),c.run[g])).join('');
+    $('read').innerHTML=`<h3>משחק ${g}</h3>`+row(ME,'#fff','הפועל ירושלים',sub,me.run[g]??pr[i],g)+cs.map(c=>row(c.c,c.col,c.n,c.gs[g-1]?gsub(c.gs[g-1]):nsub(c,c.nx?.[g-1-c.gs.length]),c.run[g],g)).join('');
   };
   const move=e=>{const b=$('chart').getBoundingClientRect();read(Math.round((e.clientX-b.left-geo.m.l)/(geo.W-geo.m.l-geo.m.r)*geo.gx))};
+  $('cur').onclick=()=>read(me.p);
   $('chart').addEventListener('pointermove',move);$('chart').addEventListener('pointerdown',move);
   $('chart').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();read(cur+d)}});
   const setSel=()=>{store.set(S);marks();draw()};
@@ -375,7 +394,7 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
     const only4=me.gs.some(g=>g[2]>g[3])&&me.gs.every(g=>g[2]<=g[3]||g[2]>=4);
     // one sign per number of lit coals, 0 to 10
     const SIGN=['יש גם סלט.','לקחים יופקו.','מישהו ראה את המצית?','בישול איטי. כמו ההתקפה שלנו.','קצת נשרף מלמטה. עוד אכיל.','באמצע הבישול. לא להרים מכסה.','לא להפוך מוקדם מדי.','תמיד אופטימי. מי מביא פחמים?','מריח טוב. תביאו עוד פיתות.','תפתחו שמפניה. לא! חכו לשריקה. שעריים, 1987.','הבישול מוכן. לא נוגעים עד השריקה.'];
-    $('duck').innerHTML=duck();duckSay('רגע, מדליקים פחמים');
+    $('duck').innerHTML=duck();duckFit();duckSay('רגע, מדליקים פחמים');
     $('asof').textContent=`הנתונים ברשימה נכונים ל־${short(F.asOf)}.`;
     const toPlay=x=>(x.id!=='s_all'||rest>0)&&(!x.vs||left.some(g=>g.home===x.vs||g.away===x.vs))&&(!x.dry||me.gs.slice(-x.dry).every(g=>g[2]===0)), today=new Date().toLocaleDateString('sv');
     // newest first (facts.json "added"), shuffled within the same date; the buttons page through all of it
@@ -435,10 +454,17 @@ Promise.all([get('results.json'),get('history.json')]).then(([R,H])=>{
   // results
   $('mine').innerHTML=mineG.filter(g=>g.hs!==null).reverse().map(g=>{const[a,b]=by(g,ME),k=res(a,b);return`<li><span>${esc(g.home===ME?g.away:g.home)}<small>מחזור ${g.round} · ${L(short(g.date))} · ${g.home===ME?'משחק בית':'משחק חוץ'}</small></span><span class="tag w${P[k]}">${C[k]} ${sc(a,b)}</span></li>`}).join('');
   const rounds=[...new Set(G.map(g=>g.round))].sort((a,b)=>a-b), lastR=Math.max(...done.map(g=>g.round),1);
-  $('rnd').innerHTML=rounds.map(r=>`<option value="${r}">מחזור ${r}</option>`).join('');$('rnd').value=lastR;
-  const out=g=>g.hs===null?'טרם שוחק':g.hs===g.as?`תיקו ${sc(g.hs,g.as)}`:`ניצחון ${sc(g.hs,g.as)} ל${esc(g.hs>g.as?g.home:g.away)}`;
-  const drawR=()=>$('all').innerHTML=G.filter(g=>g.round===+$('rnd').value).map(g=>`<li style="grid-template-columns:minmax(0,1fr)"><span>${esc(g.home)} – ${esc(g.away)}<small>${g.date?L(short(g.date)):'המועד טרם נקבע'}${g.hs===null?' · '+hour(g):''}</small><b>${out(g)}</b></span></li>`).join('');
-  $('rnd').onchange=drawR;drawR();
+  const dial=$('rnd');let cr=0;dial.innerHTML=rounds.map(r=>`<span>${r}</span>`).join('');dial.setAttribute('aria-valuemin',rounds[0]);dial.setAttribute('aria-valuemax',rounds.at(-1));
+  const side=(g,k)=>{const c=k==='h'?g.home:g.away,n=k==='h'?g.hs-g.as:g.as-g.hs;return`<span class="rs ${k}${g.hs!==null&&n>0?' win':''}"><img src="${logo(c)}" alt=""><span><b>${esc(c)}</b><small>${k==='h'?'בית':'חוץ'}</small>${(g.reds||[]).filter(r=>r[0]===k).map(r=>`<small class="rc"><i role="img" aria-label="כרטיס אדום"></i>${esc(r[2])} ${L(r[1]+"'")}</small>`).join('')}</span></span>`};
+  const drawR=()=>{const l=G.filter(g=>g.round===cr);$('all').innerHTML=l.map(g=>`<li>${side(g,'h')}<span class="mid">${g.hs===null?`<b class="no">${g.time?L(g.time):'–'}</b>`:`<b><span>${g.hs}</span><span>–</span><span>${g.as}</span></b>`}<small>${g.date?L(short(g.date)):'המועד טרם נקבע'}</small>${g.hs===null?'<small>טרם שוחק</small>':''}</span>${side(g,'a')}</li>`).join('')+(l.some(g=>g.hs!==null&&!g.reds)?'<li class="rn">כרטיסים אדומים עוד לא נבדקו בכל המשחקים במחזור הזה.</li>':'')};
+  // round dial: a sideways scroller; the number resting in the middle is the round shown
+  const mid=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2}, tick=[...dial.children];
+  const setR=i=>{if(rounds[i]===cr)return;cr=rounds[i];tick.forEach((t,j)=>t.classList.toggle('on',j===i));dial.setAttribute('aria-valuenow',cr);dial.setAttribute('aria-valuetext','מחזור '+cr);drawR()};
+  const turn=(i,smooth)=>{i=Math.max(0,Math.min(tick.length-1,i));dial.scrollBy({left:mid(tick[i])-mid(dial),behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'instant'});if(!smooth)setR(i)};
+  let dq=0;dial.addEventListener('scroll',()=>{if(!dq)dq=requestAnimationFrame(()=>{dq=0;const c=mid(dial);let b=0,d=1e9;tick.forEach((t,i)=>{const x=Math.abs(mid(t)-c);if(x<d){d=x;b=i}});setR(b)})},{passive:true});
+  dial.onclick=e=>{const i=tick.indexOf(e.target);if(i>=0)turn(i,true)};
+  dial.onkeydown=e=>{const i=rounds.indexOf(cr),n={ArrowLeft:i+1,ArrowUp:i+1,ArrowRight:i-1,ArrowDown:i-1,Home:0,End:tick.length-1}[e.key];if(n===undefined)return;e.preventDefault();turn(n)};
+  turn(rounds.indexOf(lastR));let dw=dial.clientWidth;new ResizeObserver(()=>{if(dial.clientWidth!==dw){dw=dial.clientWidth;turn(rounds.indexOf(cr))}}).observe(dial);
   addEventListener('claude:export',e=>e.detail.setRows('#all',G.map(g=>({'מחזור':g.round,'תאריך':g.date||'','בית':g.home,'חוץ':g.away,'תוצאה':g.hs===null?'טרם שוחק':g.hs+'–'+g.as}))));
   // table
   $('tbl').innerHTML=`<tr><th>#</th><th>קבוצה</th><th>מש׳</th><th>נצ׳</th><th>ת׳</th><th>הפ׳</th><th class="wide">זכות</th><th class="wide">חובה</th><th>הפרש</th><th>נק׳</th></tr>`+T.map((r,i)=>`<tr class="${r.c===ME?'me':''} ${i===N-2?'cut':''}"><td>${i+1}</td><td><div class="tm">${bd(r.c)}<span>${esc(r.c)}${ded[r.c]?` ${sg(-ded[r.c])}`:''}</span></div></td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="wide">${r.f}</td><td class="wide">${r.a}</td><td>${sg(r.f-r.a)}</td><td>${r.pt<0?sg(r.pt):r.pt}</td></tr>`).join('');
